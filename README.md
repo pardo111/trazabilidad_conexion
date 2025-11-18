@@ -1,59 +1,143 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## 🧱 Estándares de Nomenclatura y Estructura (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este proyecto sigue una convención estandarizada para mantener el código limpio, consistente y fácil de mantener.  
+A continuación se detallan las reglas principales:
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 📁 1. Estructura general del proyecto
+app/
+├── Http/
+│ ├── Controllers/
+│ └── Middleware/
+├── Models/
+├── Services/
+├── Helpers/
+database/
+├── migrations/
+├── seeders/
+routes/
+├── api.php
+└── web.php
+resources/
+├── views/
+└── lang/
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+###  2. Nombres de tablas (Base de datos)
+- **Formato:** `snake_case` y **plural**.  
+- **Prefijo de relación:** cuando es una tabla pivote o de relación, usar `entidad1_entidad2`.
 
-## Learning Laravel
+**Ejemplos:**
+- `usuarios`
+- `personas`
+- `roles`
+- `usuarios_roles`
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Llaves primarias y foráneas:**
+- Llave primaria: `id_[nombre_tabla]`
+- Llave foránea: `id_[tabla_relacionada]`
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Ejemplo:**
+```sql
+id_usuario
+id_rol
 
-## Laravel Sponsors
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3. Modelos (Eloquent)
 
-### Premium Partners
+-Formato: PascalCase y singular.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+-Coinciden con el nombre de la tabla en plural.
 
-## Contributing
+**Ejemplos:**
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+class Usuarios extends Model {}
 
-## Code of Conduct
+*asi mismo controladores, etc*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. Rutas
 
-## Security Vulnerabilities
+Formato: kebab-case (minúsculas, con guiones).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Prefijos: se agrupan por módulo o entidad.
 
-## License
+Ejemplo en routes/api.php:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Route::prefix('usuarios')->group(function () {
+    Route::get('/', [UsuarioControlador::class, 'index']);
+    Route::post('/', [UsuarioControlador::class, 'store']);
+    Route::get('{id_usuario}', [UsuarioControlador::class, 'show']);
+});
+
+
+6. Variables y atributos
+
+Formato: snake_case
+
+Evitar abreviaturas innecesarias.
+
+Atributos de modelo: deben coincidir con los campos de la tabla.
+
+Ejemplo:
+
+$nombre_completo;
+$fecha_nacimiento;
+$id_usuario;
+
+7. Funciones y métodos
+
+Formato: camelCase
+
+Verbos al inicio para indicar acción.
+
+Si el método es de acción del controlador, debe ser descriptivo.
+
+Ejemplos:
+
+public function obtenerUsuariosActivos() {}
+public function generarReporteMensual() {}
+
+
+
+8. Migraciones
+
+Formato de archivo: fecha_create_nombre_tabla_table.php
+
+Nombre de clase: CreateNombreTablaTable (PascalCase y singular en “Table”).
+
+Ejemplo:
+
+2025_01_01_000000_create_usuarios_table.php
+
+class CreateUsuariosTable extends Migration
+
+9.Comentarios y documentación
+
+Usar comentarios PHPDoc para métodos públicos.
+
+Idioma español neutral, claro y técnico.
+
+Ejemplo:
+
+/**
+ * Obtiene la lista de usuarios activos.
+ *
+ * @return \Illuminate\Http\Response
+ */
+public function index()
+
+
+10.Archivos de configuración y helpers
+
+Formato: snake_case.php
+
+Funciones helpers: camelCase y deben ser descriptivas.
+
+Ejemplo:
+
+helpers.php
+config/roles.php
+
+function obtenerNombreCompleto($usuario) { ... }
