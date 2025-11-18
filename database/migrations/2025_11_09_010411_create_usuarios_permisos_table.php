@@ -16,7 +16,10 @@ return new class extends Migration
             $table->timestamps();
             $table->unsignedInteger('id_permisos');
             $table->unsignedInteger('id_user');
-
+            $table->enum('estado', ['activo', 'inactivo'])
+                ->default('activo')
+                ->nullable(false)
+                ->index();
 
             //LLAVES FORANEAS
             $table->foreign('id_permisos')

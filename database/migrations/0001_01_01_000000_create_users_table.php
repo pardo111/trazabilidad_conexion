@@ -17,6 +17,12 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->timestamps();
+            $table->unsignedInteger('id_persona');
+
+            $table->foreign('id_persona')
+                ->references('id')
+                ->on('personas')
+                ->onDelete('cascade');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
