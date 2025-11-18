@@ -12,8 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('permisos', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->timestamps();
+            $table->string('permisos', 30)
+                ->nullable(false);
+            $table->enum('estado', ['activo', 'inactivo'])
+                ->default('activo')
+                ->nullable(false)
+                ->index();
         });
     }
 

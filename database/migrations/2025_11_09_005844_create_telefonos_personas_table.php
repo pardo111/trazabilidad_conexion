@@ -14,6 +14,25 @@ return new class extends Migration
         Schema::create('telefonos_personas', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('telefono', 10)
+                ->nullable(false)
+                ->index()
+                ->unique();
+            $table->string('pais')
+                ->nullable(false);
+            $table->enum(
+                'estado',
+                ['activo', 'inactivo']
+            )->nullable(false)->default('activo')->index();
+            $table->unsignedInteger('id_persona')
+                ->index();
+
+
+            //LLAVES FORANEAS
+            $table->foreign('id_persona')
+                ->references('id')
+                ->on('personas')
+                ->onDelete('cascade');
         });
     }
 

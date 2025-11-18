@@ -12,8 +12,27 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('correo_personas', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->timestamps();
+            $table->string('email', 40)
+                ->nullable(false)
+                ->unique();
+            $table->enum(
+                'estado',
+                ['activo', 'inactivo']
+            )
+                ->nullable(false)
+                ->default('activo')
+                ->index();
+            $table->unsignedInteger('id_persona')
+                ->index();
+
+
+            //LLAVES FORANEAS
+            $table->foreign('id_persona')
+                ->references('id')
+                ->on('personas')
+                ->onDelete('cascade');
         });
     }
 

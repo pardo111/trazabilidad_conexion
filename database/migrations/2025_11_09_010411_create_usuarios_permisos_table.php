@@ -14,6 +14,19 @@ return new class extends Migration
         Schema::create('usuarios_permisos', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->unsignedInteger('id_permisos');
+            $table->unsignedInteger('id_user');
+
+
+            //LLAVES FORANEAS
+            $table->foreign('id_permisos')
+                ->references('id')
+                ->on('permisos')
+                ->cascadeOnDelete();
+            $table->foreign('id_user')
+                ->references('id')
+                ->on('users')
+                ->cascadeOnDelete();
         });
     }
 
