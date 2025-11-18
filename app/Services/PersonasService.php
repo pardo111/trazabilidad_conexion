@@ -14,9 +14,13 @@ class PersonasService
     }
 
 
-    public function create(array $data):Personas     
+    public function create(array $data)
     {
+        try {
             $persona_creada =  $this->model::create($data);
             return $persona_creada;
+        } catch (\Throwable $th) {
+            return ['error' => $th->getMessage()];
+        }
     }
 }

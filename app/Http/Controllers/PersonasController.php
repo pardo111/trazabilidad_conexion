@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PersonasReq;
 use App\Models\Personas;
 use App\Services\PersonasService;
 use Illuminate\Http\Request;
@@ -16,15 +17,19 @@ class PersonasController extends Controller
         $this->service = $service;
     }
 
-    public function create(Request $request)
+    public function create(PersonasReq $request)
     {
-        $data = $request->all();
-        $persona = $this->service->create($data);
-        return response()->json(
-            [
-                'data' => $persona
-            ],
-            201
-        );
+        try {
+            $data = $request->validated();
+            $persona = $this->service->create($data);
+            return response()->json(
+                [
+                    'data' => $persona
+                ],
+                201
+            );
+        } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
     }
 }
