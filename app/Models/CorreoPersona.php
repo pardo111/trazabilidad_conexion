@@ -29,4 +29,17 @@ class CorreoPersona extends Model
     {
         return $this->belongsTo(Personas::class, 'id_persona', 'id');
     }
+
+    //scopes, trucazo que es esta mamada la neta
+    public function scopeActivo($query)
+    {
+        return $query->where('estado', 'activo');
+    }
+
+    public function scopeDatos($query)
+    {
+        return $query
+            ->select('id', 'persona_id', 'correo')
+            ->activo();
+    }
 }

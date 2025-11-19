@@ -29,7 +29,9 @@ class PersonasController extends Controller
                 201
             );
         } catch (\Throwable $th) {
-            return response()->json(['error' => $th->getMessage()], 500);
+            return response()->json([
+                'error' => $th->getMessage()
+            ], 500);
         }
     }
 }

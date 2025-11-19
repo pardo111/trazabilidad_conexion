@@ -20,6 +20,7 @@ return new class extends Migration
                 ->nullable(false);
             $table->string('DUI', 10)
                 ->nullable(false)
+                ->unique()
                 ->index();
             $table->string('direccion', 300)
                 ->nullable(false);

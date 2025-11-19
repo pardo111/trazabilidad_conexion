@@ -23,25 +23,47 @@ class Personas extends Model
     ];
 
     protected $casts = [
-        'nombres'=>'string',
-        'apellidos'=>'string',
-        'DUI'=>'string',
-        'direccion'=>'string',
-        'estado'=>'string'
+        'nombres' => 'string',
+        'apellidos' => 'string',
+        'DUI' => 'string',
+        'direccion' => 'string',
+        'estado' => 'string'
     ];
     protected $primaryKey = 'id';
-    
+
 
     public function user()
     {
         return $this->hasMany(User::class, 'id_persona', 'id');
     }
 
-    public function correo_persona(){
-        return $this->hasMany(CorreoPersona::class, 'id_persona', 'id');
+    public function correo_persona()
+    {
+        return $this->hasMany(CorreoPersona::class, 'id_persona', 'id')->datos();
     }
 
-    public function telefono_persona (){
-        return $this->hasMany(TelefonosPersona::class, 'id_persona', 'id');
+    public function telefono_persona()
+    {
+        return $this->hasMany(TelefonosPersona::class, 'id_persona', 'id')->datos();
+    }
+
+
+
+    #scopes
+    public function scopeActivo($query)
+    {
+        return $query->where('estado', 'activo');
+    }
+
+    public function scopeDatos($query)
+    {
+        return $query->select(
+            'id',
+            'nombres',
+            'apellidos',
+            'direccion',
+            'DUI'
+        )
+            ->activo();
     }
 }

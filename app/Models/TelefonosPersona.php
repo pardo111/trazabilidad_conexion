@@ -25,7 +25,21 @@ class TelefonosPersona extends Model
         'id_persona' => 'int'
     ];
 
-    public function persona (){
-        return $this->belongsTo(Personas::class , 'id_persona','id');
+    public function persona()
+    {
+        return $this->belongsTo(Personas::class, 'id_persona', 'id');
+    }
+
+    public function scopeActivo($query)
+    {
+        return $query
+            ->where('estado', 'activo');
+    }
+
+    public function scopeDatos($query)
+    {
+        return $query
+            ->select('id', 'persona_id', 'telefono', 'pais')
+            ->activo();
     }
 }
