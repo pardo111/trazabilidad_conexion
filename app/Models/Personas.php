@@ -64,6 +64,7 @@ class Personas extends Model
             'direccion',
             'DUI'
         )
+            ->with(['correo_persona', 'telefono_persona'])
             ->activo();
     }
 }

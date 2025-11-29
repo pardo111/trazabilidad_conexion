@@ -25,7 +25,7 @@ class CorreoPersonaService
      * Crear un nuevo registro de CorreoPersona
      *
      * @param array $data
-     * @return array
+     * @return CorreoPersona
      */
     public function create(array $data)
     {
@@ -71,7 +71,7 @@ class CorreoPersonaService
      * @param int $id
      * @return void
      */
-    public function delete(int $id)
+    public function desactivate(int $id)
     {
         $correo = $this->model::findOrFail($id);
         $correo->estado = 'inactivo';
@@ -87,7 +87,7 @@ class CorreoPersonaService
      * @param int $id
      * @return void
      */
-    public function restore(int $id)
+    public function activate(int $id)
     {
         $correo = $this->model::findOrFail($id);
         $correo->estado = 'activo';

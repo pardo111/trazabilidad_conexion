@@ -41,6 +41,10 @@ class TelefonoPersonaService
     }
 
 
+
+
+
+
     /**
      * Actualiza un teléfono por ID.
      *
@@ -55,13 +59,18 @@ class TelefonoPersonaService
         return $telefono;
     }
 
+
+
+
+
+
     /**
      * Desactiva un teléfono (soft delete manual).
      *
      * @param int $id
      * @return void
      */
-    public function delete(int $id)
+    public function desactivate(int $id)
     {
         $telefono = $this->model::findOrFail($id);
         $telefono->update([
@@ -69,13 +78,20 @@ class TelefonoPersonaService
         ]);
     }
 
+
+
+
+
+
+
+
     /**
      * Restaura un teléfono desactivado.
      *
      * @param int $id
      * @return TelefonosPersona
      */
-    public function restore(int $id)
+    public function activate(int $id)
     {
         $telefono_restaurado = $this->model::findOrFail($id);
         $telefono_restaurado->update(['estado' => 'activo']);
@@ -107,6 +123,5 @@ class TelefonoPersonaService
     {
         return $this->model::where('persona_id', $persona_id)->get();
     }
-
 
 }

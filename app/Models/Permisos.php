@@ -24,4 +24,14 @@ class Permisos extends Model
     public function usuarios_permisos(){
         return $this->hasMany(UsuariosPermisos::class, 'id_permisos', 'id');
     }
+
+
+    public function scopeDatos($query){
+        return $query->select('id', 'permisos')->activos();
+    }
+
+
+    public function scopeActivos($query){
+        return $query->where('estado', 'activo');
+    }
 }

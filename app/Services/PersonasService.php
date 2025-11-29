@@ -28,8 +28,6 @@ class PersonasService
 
 
 
-    
-
     /**
      * Crea una nueva persona.
      *
@@ -51,6 +49,29 @@ class PersonasService
         return  $this->model::create($data);
     }
 
+
+
+
+
+    /**
+     * Crea una persona junto con su correo y teléfono asociados.
+     *
+     * @param array $data
+     * @return array
+     */
+    public function crearPersonaCompleta(array $data)
+    {
+
+        $correo = $this->correoService->create($data['correo_persona']);
+        $telefono = $this->telefonoService->create($data['telefono_persona']);
+        $persona = $this->create($data['persona']);
+
+        return [
+            'persona' => $persona,
+            'correo_persona' => $correo,
+            'telefono_persona' => $telefono
+        ];
+    }
 
 
 
@@ -79,7 +100,7 @@ class PersonasService
      * @param int $id
      * @return Personas
      */
-    public function delete(int $id)
+    public function desactivate(int $id)
     {
         $persona = $this->model::findOrFail($id);
         $persona->update([
@@ -92,57 +113,13 @@ class PersonasService
 
 
 
-    
-    /**
-     * Obtiene una persona por ID junto con sus correos y teléfonos asociados.
-     *
-     * @param int $id
-     * @return Personas
-     */
-    public function getPersona(int $id)
-    {
-        return $this->model::query()
-            ->with([
-                'correo_persona',
-                'telefono_persona'
-            ])
-            ->findOrFail($id);
-    }
-
-
-    
-    
-    
-    
-    /**
-     * Obtiene una lista paginada de personas con sus correos y teléfonos asociados.
-     *
-     * @param int $perPage
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
-     */
-    public function getPersonas(int $perPage)
-    {
-        return $this->model::query()
-            ->datos()
-            ->with([
-                'correo_persona',
-                'telefono_persona'
-            ])
-            ->paginate($perPage);
-    }
-
-
-
-
-
-
     /**
      * Restaura una persona desactivada por DUI.
      *
      * @param string $DUI
      * @return Personas
      */
-    public function restore(string $DUI)
+    public function activate(string $DUI)
     {
         $persona_restaurada = $this->model::where("DUI", $DUI)->firstOrFail();
         if ($persona_restaurada->estado === 'activo') {
@@ -153,26 +130,17 @@ class PersonasService
     }
 
 
-
-
-
+    
     /**
-     * Crea una persona junto con su correo y teléfono asociados.
+     * Obtiene una persona por ID junto con sus correos y teléfonos asociados.
      *
-     * @param array $data
-     * @return arra
+     * @param int $id
+     * @return Personas
      */
-    public function crearPersonaCompleta(array $data)
+    public function getPersonaById(int $id)
     {
-
-        $correo = $this->correoService->create($data['correo_persona']);
-        $telefono = $this->telefonoService->create($data['telefono_persona']);
-        $persona = $this->create($data['persona']);
-
-        return [
-            'persona' => $persona,
-            'correo_persona' => $correo,
-            'telefono_persona' => $telefono
-        ];
+        return $this->model::query()
+            ->datos()
+            ->findOrFail($id);
     }
 }

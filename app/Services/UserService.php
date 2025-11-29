@@ -74,7 +74,7 @@ class UserService
      * @param int $id
      * @return void
      */
-    public function delete(int $id)
+    public function desactivate(int $id)
     {
         $user = $this->model::findOrFail($id);
         $user->update([
@@ -91,7 +91,7 @@ class UserService
      * @param int $id
      * @return User
      */
-    public function restore(int $id)
+    public function activate(int $id)
     {
         $user_restaurado = $this->model::findOrFail($id);
         $user_restaurado->update(['estado' => 'activo']);
@@ -134,4 +134,10 @@ class UserService
     {
         return $this->model::paginate($perPage);
     }
+
+
+
+
+
+    //faltaria agregar filtros de busqueda
 }
