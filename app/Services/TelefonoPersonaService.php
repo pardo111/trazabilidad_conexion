@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\TelefonosPersona;
+
+class TelefonoPersonaService
+{
+
+    private $model;
+
+    /**
+     * Servicio para gestionar los teléfonos asociados a una persona.
+     */
+    public function __construct(TelefonosPersona $model)
+    {
+        $this->model = $model;
+    }
+
+    /**
+     * Crea un nuevo registro de teléfono.
+     *
+     * @param array $data
+     * @return TelefonosPersona
+     */
+    public function create(array $data)
+    {
+        $telefono = $this->model::where('telefono', $data['telefono'])->first();
+
+        if ($telefono) {
+            if ($telefono->estado === 'inactivo') {
+                $telefono->update([
+                    'estado' => 'activo',
+                    ...$data
+                ]);
+                return $telefono;
+            }
+            throw new \Exception("El número ya está asociado a esta persona");
+        }
+        return   $this->model::create($data);
+    }
+
+
+    /**
+     * Actualiza un teléfono por ID.
+     *
+     * @param int $id
+     * @param array $data
+     * @return TelefonosPersona
+     */
+    public function update(int $id, array $data)
+    {
+        $telefono = $this->model::findOrFail($id);
+        $telefono->update($data);
+        return $telefono;
+    }
+
+    /**
+     * Desactiva un teléfono (soft delete manual).
+     *
+     * @param int $id
+     * @return void
+     */
+    public function delete(int $id)
+    {
+        $telefono = $this->model::findOrFail($id);
+        $telefono->update([
+            'estado' => 'inactivo'
+        ]);
+    }
+
+    /**
+     * Restaura un teléfono desactivado.
+     *
+     * @param int $id
+     * @return TelefonosPersona
+     */
+    public function restore(int $id)
+    {
+        $telefono_restaurado = $this->model::findOrFail($id);
+        $telefono_restaurado->update(['estado' => 'activo']);
+        return $telefono_restaurado;
+    }
+
+
+
+
+    /**
+     * Encuentra un teléfono por ID.
+     *
+     * @param int $id
+     * @return TelefonosPersona
+     */
+    public function findById(int $id)
+    {
+        return $this->model::findOrFail($id);
+    }
+
+
+    /**
+     * Obtiene todos los teléfonos asociados a una persona por su ID.
+     *
+     * @param int $persona_id
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function findByPersonaId(int $persona_id)
+    {
+        return $this->model::where('persona_id', $persona_id)->get();
+    }
+
+
+}

@@ -7,27 +7,103 @@ use App\Models\CorreoPersona;
 class CorreoPersonaService
 {
 
-    private $correo_persona;
-    public function __construct(CorreoPersona $correo_persona)
+    private $model;
+
+    /**
+     * Constructor de la clase inyectando el modelo CorreoPersona
+     */
+    public function __construct(CorreoPersona $model)
     {
-        $this->correo_persona = $correo_persona;
+        $this->model = $model;
     }
 
 
+
+
+
+    /**
+     * Crear un nuevo registro de CorreoPersona
+     *
+     * @param array $data
+     * @return array
+     */
     public function create(array $data)
     {
-        try {
-            $correo_creado = $this->correo_persona::create($data);
+        $correo = $this->model::where('correo', $data['correo'])->first();
 
-            return [
-                'data' => $correo_creado,
-                'success' => true
-            ];
-        } catch (\Throwable $th) {
-            return [
-                'error' => $th->getMessage(),
-                'success' => false
-            ];
+        if ($correo) {
+            if ($correo->estado === 'inactivo') {
+                $correo->update([
+                    'estado' => 'activo',
+                    ...$data
+                ]);
+                return $correo;
+            }
+            throw new \Exception("El correo ya está asociado a esta persona");
         }
+
+        return $this->model::create($data);
+    }
+
+
+
+
+    /**
+     * Actualizar un registro de CorreoPersona por ID
+     *
+     * @param int $id
+     * @param array $data
+     * @return CorreoPersona
+     */
+    public function update(int $id, array $data)
+    {
+        $correo = $this->model::findOrFail($id);
+        $correo->update($data);
+
+        return $correo;
+    }
+
+
+
+    /**
+     * Eliminar (desactivar) un registro de CorreoPersona por ID
+     *
+     * @param int $id
+     * @return void
+     */
+    public function delete(int $id)
+    {
+        $correo = $this->model::findOrFail($id);
+        $correo->estado = 'inactivo';
+        $correo->save();
+    }
+
+
+
+
+    /**
+     * Restaurar un registro de CorreoPersona desactivado por ID
+     *
+     * @param int $id
+     * @return void
+     */
+    public function restore(int $id)
+    {
+        $correo = $this->model::findOrFail($id);
+        $correo->estado = 'activo';
+        $correo->save();
+    }
+
+
+
+    /**
+     * Buscar un registro de CorreoPersona por persona_id
+     *
+     * @param int $persona_id
+     * @return CorreoPersona|null
+     */
+    public function findByPersonaId(int $persona_id)
+    {
+        return $this->model::where('persona_id', $persona_id)->first();
     }
 }

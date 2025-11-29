@@ -49,4 +49,14 @@ class User extends Authenticatable
     public function persona (){
         return $this->belongsTo(Personas::class, 'id_persona',"id");
     }
+
+
+    public function scopeData($query){
+        return $query->select('name','created_at')
+                    ->activo();
+    }
+
+    public function scopeActivo($query){
+        return $query->where('estado','activo');
+    }
 }
