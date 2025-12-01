@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\personas_module;
 
-use App\Models\UsuariosPermisos;
+use App\Models\personas_module\UsuariosPermisos;
 
 class UsuariosPermisosService
 {
@@ -74,3 +74,10 @@ class UsuariosPermisosService
 
    
 }
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

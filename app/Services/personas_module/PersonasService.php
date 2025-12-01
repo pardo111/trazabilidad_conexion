@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\personas_module;
 
-use App\Models\Personas;
-use App\Services\CorreoPersonaService;
-use App\Services\TelefonoPersonaService;
+use App\Models\personas_module\Personas;
+use App\Services\personas_module\CorreoPersonaService;
+use App\Services\personas_module\TelefonosPersonaService;
+use Illuminate\Support\Facades\DB;
+
 
 class PersonasService
 {
@@ -18,7 +20,7 @@ class PersonasService
     public function __construct(
         Personas $model,
         CorreoPersonaService $correoService,
-        TelefonoPersonaService $telefonoService
+        TelefonosPersonaService $telefonoService
     ) {
         $this->model = $model;
         $this->correoService = $correoService;
@@ -33,10 +35,14 @@ class PersonasService
      *
      * @param array $data
      * @return Personas
+     * 
+     * @tested 2025-11-30
+     * @status OK
+     * @tester Ricardo
+     * @notes Probado con Postman, retorna 201 correctamente.
      */
     public function create(array $data)
     {
-
         $persona =  $this->model::where("DUI", $data['DUI'])->first();
         if ($persona) {
             if ($persona->estado === 'activo') {
@@ -61,16 +67,16 @@ class PersonasService
      */
     public function crearPersonaCompleta(array $data)
     {
-
-        $correo = $this->correoService->create($data['correo_persona']);
-        $telefono = $this->telefonoService->create($data['telefono_persona']);
-        $persona = $this->create($data['persona']);
-
-        return [
-            'persona' => $persona,
-            'correo_persona' => $correo,
-            'telefono_persona' => $telefono
-        ];
+        return DB::transaction(function () use ($data) {
+            $correo = $this->correoService->create($data['correo_persona']);
+            $telefono = $this->telefonoService->create($data['telefono_persona']);
+            $persona = $this->create($data['persona']);
+            return [
+                'persona' => $persona,
+                'correo_persona' => $correo,
+                'telefono_persona' => $telefono
+            ];
+        });
     }
 
 
@@ -81,6 +87,12 @@ class PersonasService
      * @param int $id
      * @param array $data
      * @return Personas
+     * 
+     * 
+     * @tested 2025-11-30
+     * @status OK
+     * @tester Ricardo
+     * @notes Probado con Postman, retorna 200 correctamente.
      */
     public function update(int $id, array $data)
     {
@@ -93,16 +105,22 @@ class PersonasService
 
 
 
-
     /**
      * Desactiva una persona (soft delete manual).
      *
      * @param int $id
      * @return Personas
+     * 
+     * 
+     * 
+     * @tested 2025-11-30
+     * @status OK
+     * @tester Ricardo
+     * @notes Probado con Postman, retorna 200 correctamente.
      */
     public function desactivate(int $id)
     {
-        $persona = $this->model::findOrFail($id);
+        $persona = $this->model->query()->datos()->findOrFail($id);
         $persona->update([
             'estado' => 'inactivo'
         ]);
@@ -118,10 +136,27 @@ class PersonasService
      *
      * @param string $DUI
      * @return Personas
+     * 
+     * 
+     * @tested 2025-11-30
+     * @status OK
+     * @tester Ricardo
+     * @notes Probado con Postman, retorna 200 correctamente.
      */
     public function activate(string $DUI)
     {
-        $persona_restaurada = $this->model::where("DUI", $DUI)->firstOrFail();
+        $persona_restaurada = $this->model
+            ->query()
+            ->select(
+                'id',
+                'nombres',
+                'apellidos',
+                'direccion',
+                'DUI'
+            )
+            ->with(['correo_persona', 'telefono_persona'])
+            ->where("DUI", $DUI)
+            ->firstOrFail();
         if ($persona_restaurada->estado === 'activo') {
             return $persona_restaurada;
         }
@@ -130,12 +165,18 @@ class PersonasService
     }
 
 
-    
+
     /**
      * Obtiene una persona por ID junto con sus correos y teléfonos asociados.
      *
      * @param int $id
      * @return Personas
+     * 
+     * 
+     * @tested 2025-11-30
+     * @status OK
+     * @tester Ricardo
+     * @notes Probado con Postman, retorna 200 correctamente.
      */
     public function getPersonaById(int $id)
     {
@@ -143,4 +184,42 @@ class PersonasService
             ->datos()
             ->findOrFail($id);
     }
+
+
+    /**
+     * Obtiene todas las personas activas junto con sus correos y teléfonos asociados.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection
+     * 
+     * 
+     * @tested 2025-11-30
+     * @status OK
+     * @tester Ricardo
+     * @notes Probado con Postman, retorna 200 correctamente.
+     */
+    public function getAllPersonas()
+    {
+        return $this->model::query()
+            ->datos()
+            ->get();
+    }   
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

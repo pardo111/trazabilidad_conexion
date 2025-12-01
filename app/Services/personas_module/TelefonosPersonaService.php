@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\personas_module;
 
-use App\Models\TelefonosPersona;
+use App\Models\personas_module\TelefonosPersona;
 
-class TelefonoPersonaService
+class TelefonosPersonaService
 {
 
     private $model;
@@ -125,3 +125,44 @@ class TelefonoPersonaService
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

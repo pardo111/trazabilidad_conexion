@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\personas_module;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\UsuariosPermisos;
+use App\Models\personas_module\UsuariosPermisos;
 
 class Permisos extends Model
 {
@@ -35,3 +35,25 @@ class Permisos extends Model
         return $query->where('estado', 'activo');
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

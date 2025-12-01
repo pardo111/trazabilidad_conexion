@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\personas_module;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,10 +11,10 @@ class CorreoPersona extends Model
     use HasFactory;
 
 
-    protected $table = 'correo_persona';
+    protected $table = 'correo_personas';
     protected $primaryKey = 'id';
     protected $fillable = [
-        'correo',
+        'email',
         'estado',
         'id_persona'
     ];
@@ -27,7 +27,7 @@ class CorreoPersona extends Model
 
     public function persona()
     {
-        return $this->belongsTo(Personas::class, 'id_persona', 'id');
+        return $this->belongsTo(Personas::class, 'id_persona', 'id')->datos();
     }
 
     //scopes, trucazo que es esta mamada la neta
@@ -39,7 +39,36 @@ class CorreoPersona extends Model
     public function scopeDatos($query)
     {
         return $query
-            ->select('id', 'persona_id', 'correo')
+            ->select('id', 'id_persona', 'email')
             ->activo();
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

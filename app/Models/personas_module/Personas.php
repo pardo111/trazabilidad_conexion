@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\personas_module;
 
-use App\Models\CorreoPersona;
-use App\Models\User;
+use App\Models\personas_module\CorreoPersona;
+use App\Models\personas_module\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -68,3 +68,28 @@ class Personas extends Model
             ->activo();
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

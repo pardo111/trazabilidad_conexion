@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\personas_module;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,3 +34,42 @@ class UsuariosPermisos extends Model
         return $this->belongsTo(User::class, 'id_user', 'id');
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

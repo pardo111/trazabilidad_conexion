@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\personas_module;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +10,7 @@ class TelefonosPersona extends Model
     /** @use HasFactory<\Database\Factories\TelefonosPersonaFactory> */
     use HasFactory;
 
-    protected $table = 'telefonos_persona';
+    protected $table = 'telefonos_personas';
     protected $primaryKey = 'id';
     protected $fillable = [
         'telefono',
@@ -39,7 +39,31 @@ class TelefonosPersona extends Model
     public function scopeDatos($query)
     {
         return $query
-            ->select('id', 'persona_id', 'telefono', 'pais')
+            ->select('id', 'id_persona', 'telefono', 'pais')
             ->activo();
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/

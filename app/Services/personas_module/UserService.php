@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\personas_module;
 
-use App\Models\User;
-use App\Services\PersonasService;
+use App\Models\personas_module\User;
+use App\Services\personas_module\PersonasService;
 
 
 class UserService
@@ -18,8 +18,6 @@ class UserService
     {
         $this->model = $model;
     }
-
-
 
 
 
@@ -132,7 +130,11 @@ class UserService
      */
     public function getUserPage(int $perPage)
     {
-        return $this->model::paginate($perPage);
+        //ok aqui me toco averigar como funcionan los web sockets en laravel para emitir eventos
+        //en efecto me toco usar ia para entender y aprender rapido
+        $usersPage = $this->model::paginate($perPage);
+        broadcast(new \App\Events\UserList($usersPage));
+        return $usersPage;
     }
 
 
@@ -141,3 +143,29 @@ class UserService
 
     //faltaria agregar filtros de busqueda
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+autor: Ricardo Presentacion
+
+*/
