@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\personas_module;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\personas_module\PermisosRequest;
 use App\Services\personas_module\PermisosService;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ class PermisosController extends Controller
     /**
      * Crea un nuevo permiso.
      *
-     * @param Request $request
+     * @param PermisosRequest $request
      * @return \Illuminate\Http\JsonResponse
      * 
      * 
@@ -29,7 +30,7 @@ class PermisosController extends Controller
      * @notes Probado con Postman, retorna 201 correctamente.
      * 
      */
-    public function create(Request $request)
+    public function create(PermisosRequest $request)
     {
         $data = $request->all();
         try {
@@ -51,7 +52,7 @@ class PermisosController extends Controller
     /** 
      * Actualiza un permiso por ID.
      *
-     * @param Request $request
+     * @param PermisosRequest $request
      * @param int $id
      * @return \Illuminate\Http\JsonResponse
      * 
@@ -62,7 +63,7 @@ class PermisosController extends Controller
      * @notes Probado con Postman, retorna 200 correctamente.
      * 
      */
-    public function update(Request $request, $id)
+    public function update(PermisosRequest $request, $id)
     {
         $data = $request->all();
         try {
@@ -109,7 +110,7 @@ class PermisosController extends Controller
     /**
      * Restaura un permiso desactivado.
      *
-     * @param Request $request
+     * @param PermisosRequest $request
      * @return \Illuminate\Http\JsonResponse
      * 
      * 
@@ -119,7 +120,7 @@ class PermisosController extends Controller
      * @notes Probado con Postman, retorna 200 correctamente.
      * 
      */
-    public function activate(Request $request)
+    public function activate(PermisosRequest $request)
     {
         $data = $request->all();
         try {

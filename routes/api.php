@@ -15,6 +15,7 @@ Route::prefix('v1')->group(function () {
         //POST Routes
         Route::post('/', [PersonasController::class, 'create']);
         Route::post('/activate', [PersonasController::class, 'activate']);
+        Route::post('/fully', [PersonasController::class, 'createFully']);
 
         //GET Routes
         Route::get('/all', [PersonasController::class, 'getAllPersonas']);
@@ -29,7 +30,19 @@ Route::prefix('v1')->group(function () {
 
 
     Route::prefix('telefonos_persona')->group(function () {
+        //POST Routes
         Route::post('/', [TelefonosPersonaController::class, 'create']);
+
+        //DELETE Routes
+        Route::delete('/{id}', [TelefonosPersonaController::class, 'delete']);
+
+        //PUT/PATCH Routes
+        Route::patch('/{id}', [TelefonosPersonaController::class, 'update']);
+
+        //GET Routes
+        Route::get('/{id}', [TelefonosPersonaController::class, 'findById']);
+        Route::get('/exacto/{telefono}', [TelefonosPersonaController::class, 'getPersonaByTelefono']);
+        Route::get('/parcial/{telefono}', [TelefonosPersonaController::class, 'getPersonaByTelefonoLike']);
     });
 
 
@@ -46,7 +59,6 @@ Route::prefix('v1')->group(function () {
         Route::patch('/{id}', [CorreoPersonaController::class, 'update']);
 
         //GET Routes
-        Route::get('/persona/{id}', [CorreoPersonaController::class, 'findByPersonaId']);
         Route::get('/exacto/{email}', [CorreoPersonaController::class, 'findByEmail']);
         Route::get('/parcial/{email}', [CorreoPersonaController::class, 'findByEmailLike']);
     });
@@ -69,9 +81,6 @@ Route::prefix('v1')->group(function () {
         Route::get('/all', [PermisosController::class, 'getAllPermisos']);
         Route::get('/{id}', [PermisosController::class, 'getById']);
     });
-
-
-
 });
 
 

@@ -22,6 +22,15 @@ class Personas extends Model
         'estado'
     ];
 
+    protected $visible = [
+        'id',
+        'nombres',
+        'apellidos',
+        'direccion',
+        'DUI',
+        'correo_persona',
+        'telefono_persona'
+    ];
     protected $casts = [
         'nombres' => 'string',
         'apellidos' => 'string',

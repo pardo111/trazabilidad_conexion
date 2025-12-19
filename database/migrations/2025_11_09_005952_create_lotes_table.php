@@ -12,8 +12,31 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('lotes', function (Blueprint $table) {
-            $table->id();
+            $table->increments("id");
             $table->timestamps();
+            $table->enum(
+                "estado",
+                ["activo", "inactivo"]
+            )
+                ->default("activo");
+            $table->enum(
+                "unidad_medida",
+                ["kilogramos", "litros", "libras"]
+            )
+                ->default("kilogramos");
+            $table->decimal("cantidad", 8, 2);
+            $table->date("fecha_siembra");
+            $table->date("fecha_cosecha")->nullable();
+            $table->unsignedInteger("producto_id");
+            $table->foreign("producto_id")
+                ->references("id")
+                ->on("productos")
+                ->onDelete("cascade");
+            $table->unsignedInteger("persona_id");
+            $table->foreign("persona_id")
+                ->references("id")
+                ->on("personas")
+                ->onDelete("cascade");
         });
     }
 

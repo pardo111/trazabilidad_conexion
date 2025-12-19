@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tratamientos', function (Blueprint $table) {
-            $table->id();
+            $table->increments("id");
+            $table->string("tratamiento");
+            $table->enum("estado", ["activo", "inactivo"])->default("activo");
+            $table->enum("tipo", ["quimico", "organico"])->default("quimico");
             $table->timestamps();
         });
     }

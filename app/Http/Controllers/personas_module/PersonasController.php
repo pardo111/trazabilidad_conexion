@@ -6,8 +6,9 @@ use App\Http\Requests\personas_module\PersonasReq;
 use App\Services\personas_module\PersonasService;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-
-
+use App\Http\Requests\personas_module\ActivateReq;
+use App\Http\Requests\personas_module\UpdatePersonaRequest;
+use App\Models\personas_module\Personas;
 
 /**
  * 
@@ -70,7 +71,7 @@ class PersonasController extends Controller
      * @notes Probado con Postman, retorna 200 correctamente.
      *
      */
-    public function update(int $id, Request $request)
+    public function update(int $id, UpdatePersonaRequest $request)
     {
         try {
             $data = $request->all();
@@ -132,12 +133,10 @@ class PersonasController extends Controller
     public function desactivate(int $id)
     {
         try {
-            $persona = $this->service->desactivate($id);
+            $this->service->desactivate($id);
             return response()->json(
-                [
-                    'data' => $persona
-                ],
-                200
+                [],
+                204
             );
         } catch (\Throwable $th) {
             return response()->json([
@@ -157,7 +156,7 @@ class PersonasController extends Controller
      * @notes Probado con Postman, retorna 200 correctamente.
      *
      */
-    public function activate(Request $request)
+    public function activate(ActivateReq $request)
     {
         try {
             $DUI = $request->input('DUI');
@@ -194,6 +193,27 @@ class PersonasController extends Controller
                     'data' => $personas
                 ],
                 200
+            );
+        } catch (\Throwable $th) {
+            return response()->json([
+                'error' => $th->getMessage()
+            ], 500);
+        }
+    }
+
+
+
+
+    public function createFully(Request $request)
+    {
+        try {
+            $data = $request->all();
+            $persona = $this->service->createFully($data);
+            return response()->json(
+                [
+                    'data' => $persona
+                ],
+                201
             );
         } catch (\Throwable $th) {
             return response()->json([

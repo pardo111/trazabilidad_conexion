@@ -12,8 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('establecimientos', function (Blueprint $table) {
-            $table->id();
+            $table->increments("id");
             $table->timestamps();
+            $table->decimal('latitud', 10, 7);
+            $table->decimal('longitud', 10, 7);
+            $table->string('establecimiento');
+            $table->string('direccion');
+            $table->enum("estado", ["ACTIVO", "INACTIVO"])->default("ACTIVO");
+            $table->enum("tipo", ["bodega", "punto de venta", "almacen"])->default("punto de venta");
+            $table->string("pais",12);
         });
     }
 

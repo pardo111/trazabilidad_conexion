@@ -23,9 +23,12 @@ class TelefonosPersonaService
      * @param array $data
      * @return TelefonosPersona
      */
-    public function create(array $data)
+    public function create($data)
     {
-        $telefono = $this->model::where('telefono', $data['telefono'])->first();
+        if (array_key_exists('massive', $data)) {
+            return $this->model::insert($data['massive']);
+        }
+        $telefono = $this->model::where(column: 'telefono', operator: $data['telefono'])->first();
 
         if ($telefono) {
             if ($telefono->estado === 'inactivo') {
@@ -109,7 +112,7 @@ class TelefonosPersonaService
      */
     public function findById(int $id)
     {
-        return $this->model::findOrFail($id);
+        return $this->model::where("estado", "activo")->findOrFail($id);
     }
 
 
@@ -124,6 +127,30 @@ class TelefonosPersonaService
         return $this->model::where('persona_id', $persona_id)->get();
     }
 
+
+    public function getPersonaByTelefono(string $telefono)
+    {
+        return $this->model->query()
+            ->with('persona')
+            ->where('telefono', $telefono)
+            ->activo()
+            ->first()
+            ->persona
+        ;
+    }
+
+
+    public function getPersonaByTelefonoLike(string $telefono)
+    {
+        return $this->model::where("telefono", 'like', "%$telefono%")
+            ->with('persona')
+            ->activo()
+            ->get()
+            ->pluck('persona')
+            ->unique('id')
+            ->values()
+        ;
+    }
 }
 
 

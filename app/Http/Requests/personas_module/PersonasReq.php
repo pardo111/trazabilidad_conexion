@@ -3,22 +3,16 @@
 namespace App\Http\Requests\personas_module;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class PersonasReq extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
@@ -26,7 +20,19 @@ class PersonasReq extends FormRequest
             'apellidos' => 'required|string|max:30',
             'DUI' => 'required|string|max:10',
             'direccion' => 'required|string|max:300',
-            'estado' => 'required|string|in:activo,inactivo'
         ];
+    }
+
+    /**
+     * Override para evitar redirecciones en API.
+     */
+    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator): void
+    {
+        throw new HttpResponseException(
+            response()->json([
+                'status' => false,
+                'errors' => $validator->errors(),
+            ], 422)
+        );
     }
 }

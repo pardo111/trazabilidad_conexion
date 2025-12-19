@@ -6,8 +6,11 @@ namespace App\Models\personas_module;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\personas_module\Personas;
+use App\Models\personas_module\Permisos;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class User extends Authenticatable
+class User extends Authenticatable implements JWTSubject
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -46,12 +49,42 @@ class User extends Authenticatable
         ];
     }
 
+
+
+    //metodos para aplicar jwt
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
+
+
+
+
+    /*
+    relaciones de la entidad
+     */
     public function persona (){
         return $this->belongsTo(Personas::class, 'id_persona',"id");
     }
 
 
-    public function scopeData($query){
+    public function permisos()
+{
+    return $this->belongsToMany(
+        Permisos::class,      
+        'usuarios_permisos', // Tabla pivote    
+        'id_user',            // FK local
+        'id_permisos'          // FK relacionada
+    );
+}
+
+
+    public function scopeDatos($query){
         return $query->select('name','created_at')
                     ->activo();
     }

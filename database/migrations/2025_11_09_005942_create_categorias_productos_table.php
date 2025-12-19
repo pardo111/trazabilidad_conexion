@@ -12,8 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categorias_productos', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
             $table->timestamps();
+            $table->integer('categoria_id')->unsigned();
+            $table->integer('producto_id')->unsigned();
+            $table->enum('estado', ['activo', 'inactivo'])->default('activo');
+            $table->foreign('categoria_id')->references('id')->on('categorias')->onDelete('cascade');
+            $table->foreign('producto_id')->references('id')->on('productos')->onDelete('cascade');
         });
     }
 

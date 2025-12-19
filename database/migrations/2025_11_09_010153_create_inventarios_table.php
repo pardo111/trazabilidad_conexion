@@ -12,8 +12,22 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('inventarios', function (Blueprint $table) {
-            $table->id();
+            $table->increments("id");
             $table->timestamps();
+            $table->unsignedInteger("lote_id");
+            $table->foreign("lote_id")
+                ->references("id")
+                ->on("lotes")
+                ->onDelete("cascade");
+            $table->unsignedInteger("establecimiento_id");
+            $table->foreign("establecimiento_id")
+                ->references("id")
+                ->on("establecimientos")
+                ->onDelete("cascade");  
+            $table->decimal('cantidad_actual', 8, 2);
+            $table->decimal('cantidad_minima', 8, 2);
+            $table->decimal('cantidad_maxima', 8, 2);
+            $table->enum('estado', ['activo', 'inactivo'])->default('activo');
         });
     }
 

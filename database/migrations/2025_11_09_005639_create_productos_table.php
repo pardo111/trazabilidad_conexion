@@ -12,8 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('productos', function (Blueprint $table) {
-            $table->id();
+            $table->increments("id");
             $table->timestamps();
+            $table->string("producto")->nullable(false)->unique();
+            $table->string("descripcion");
+            $table->enum("estado", ["activo", "inactivo"])->default("activo");
         });
     }
 

@@ -16,22 +16,29 @@ class Permisos extends Model
         'estado'
     ];
     protected $casts = [
-        'permisos' =>'string',
-        'estado'=>'string'
+        'permisos' => 'string',
+        'estado' => 'string'
     ];
     protected $primaryKey = 'id';
 
-    public function usuarios_permisos(){
-        return $this->hasMany(UsuariosPermisos::class, 'id_permisos', 'id');
+
+    public function users()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'usuarios_permisos',
+            'id_permisos',
+            'id_user'
+        );
     }
-
-
-    public function scopeDatos($query){
+    public function scopeDatos($query)
+    {
         return $query->select('id', 'permisos')->activos();
     }
 
 
-    public function scopeActivos($query){
+    public function scopeActivos($query)
+    {
         return $query->where('estado', 'activo');
     }
 }

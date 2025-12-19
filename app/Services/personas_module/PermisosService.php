@@ -25,7 +25,6 @@ class PermisosService
      *
      * @param string $data
      * @return Permisos
-     * @throws \Exception Si el permiso ya existe.
      * 
      * 
      * @tested 2025-11-30
@@ -44,7 +43,6 @@ class PermisosService
                 ]);
                 return $permisos;
             }
-            throw new \Exception("El permiso ya existe");
         }
 
         return $this->model::create(["permisos" => $data])->datos()->first();

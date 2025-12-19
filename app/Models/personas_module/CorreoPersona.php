@@ -18,7 +18,12 @@ class CorreoPersona extends Model
         'estado',
         'id_persona'
     ];
-
+    protected $visible = [
+        "id",
+        "id_persona",
+        "email",
+        "persona"
+    ];
     protected $casts = [
         'correo' => "string",
         'estado' => "string",
@@ -27,7 +32,7 @@ class CorreoPersona extends Model
 
     public function persona()
     {
-        return $this->belongsTo(Personas::class, 'id_persona', 'id')->datos();
+        return $this->belongsTo(Personas::class, 'id_persona', 'id');
     }
 
     //scopes, trucazo que es esta mamada la neta
@@ -39,7 +44,7 @@ class CorreoPersona extends Model
     public function scopeDatos($query)
     {
         return $query
-            ->select('id', 'id_persona', 'email')
+            ->with(['persona'])
             ->activo();
     }
 }

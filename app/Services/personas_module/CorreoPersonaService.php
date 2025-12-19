@@ -3,6 +3,7 @@
 namespace App\Services\personas_module;
 
 use App\Models\personas_module\CorreoPersona;
+use App\Models\personas_module\Personas;
 
 class CorreoPersonaService
 {
@@ -18,9 +19,6 @@ class CorreoPersonaService
     }
 
 
-
-
-
     /**
      * Crear un nuevo registro de CorreoPersona
      *
@@ -34,26 +32,31 @@ class CorreoPersonaService
      * @notes Probado con Postman, retorna 200 correctamente.
      *
      */
-    public function create(array $data)
+    public function create($data)
     {
-        $correo = $this->model::where('email', $data['email'])->first();
 
+        $correo = $this->model::where('email', $data['email'])->first();
         if ($correo) {
             if ($correo->estado === 'inactivo') {
                 $correo->update([
                     'estado' => 'activo',
                     ...$data
                 ]);
-                return $correo;
+                return $this->model::datos()->findOrFail($correo->id);
             }
             throw new \Exception("El correo ya está asociado a esta persona");
         }
+        $correo = $this->model::create($data);
 
-        return $this->model::create($data);
+
+        return $this->model::datos()->findOrFail($correo->id);
     }
 
 
-
+    public function createMany(array $data, int $id_persona)
+    {
+        return $this->model::insert($data['massive']);
+    }
 
     /**
      * Actualizar un registro de CorreoPersona por ID
@@ -125,10 +128,9 @@ class CorreoPersonaService
 
 
     /**
-     * Buscar un registro de CorreoPersona por persona_id
+     * Buscar todos los correos por persona_id
      *
      * @param int $persona_id
-     * @return \Illuminate\Database\Eloquent\Collection
      * 
      * 
      * @tested 2025-12-02
@@ -139,11 +141,9 @@ class CorreoPersonaService
     public function findByPersonaId(int $persona_id)
     {
         return $this->model
-                    ->query()
-                    ->with(['persona'])
-                    ->where('id_persona', $persona_id)
-                    ->first()
-                    ->persona;
+            ->where('id_persona', $persona_id)
+            ->get()
+        ;
     }
 
 
@@ -152,7 +152,7 @@ class CorreoPersonaService
      * Buscar un registro de CorreoPersona por correo EXACTO
      *
      * @param string $correo
-     * @return \Illuminate\Database\Eloquent\Collection
+     * @return Personas
      * 
      * 
      * @tested 2025-12-02
@@ -164,11 +164,11 @@ class CorreoPersonaService
     public function findByEmail(string $email)
     {
         return $this->model
-                    ->query()
-                    ->with(['persona'])
-                    ->where('email', $email)
-                    ->first()
-                    ->persona;
+            ->query()
+            ->with(['persona'])
+            ->where('email', $email)
+            ->first()
+            ->persona;
     }
 
 
@@ -189,14 +189,13 @@ class CorreoPersonaService
     public function findByEmailLike(string $email)
     {
         return $this->model
-                    ->query()
-                    ->with(['persona'])
-                    ->where('email',"LIKE",  "%{$email}%")
-                    ->get()
-                    ->map(fn ($item)=>$item->persona);
+            ::where('email', 'like', "%{$email}%")
+            ->with('persona')          // carga la persona
+            ->get()
+            ->pluck('persona')         
+            ->unique('id')          
+            ->values();
     }
-
-
 }
 
 

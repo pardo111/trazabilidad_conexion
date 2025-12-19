@@ -8,11 +8,40 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * 
+     * tabla que revisa los envios
+     * 
      */
     public function up(): void
     {
         Schema::create('movimientos_inventarios', function (Blueprint $table) {
-            $table->id();
+            $table->increments("id");
+            $table->unsignedInteger("lote_id");
+            $table->foreign("lote_id")
+                ->references("id")
+                ->on("lotes")
+                ->onDelete("cascade");
+            $table->unsignedInteger("establecimiento_origen_id");
+            $table->foreign("establecimiento_origen_id")
+                ->references("id")
+                ->on("establecimientos")
+                ->onDelete("cascade");
+            $table->unsignedInteger("establecimiento_destino_id");
+            $table->foreign("establecimiento_destino_id")
+                ->references("id")
+                ->on("establecimientos")
+                ->onDelete("cascade");
+            $table->decimal('cantidad_movida', 8, 2);
+            $table->enum('tipo_movimiento', ['entrada', 'salida'])->default('entrada');
+            $table->date('fecha_movimiento');
+            $table->text("observaciones")->nullable();
+            $table->enum('estado', ['pendiente', 'completado', 'cancelado'])->default('pendiente');
+            $table->unsignedInteger("usuario_id");
+            $table->foreign("usuario_id")
+                ->references("id")
+                ->on("usuarios")
+                ->onDelete("cascade");
+            $table->dateTime('fecha_llego');
             $table->timestamps();
         });
     }

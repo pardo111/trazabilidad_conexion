@@ -18,6 +18,12 @@ class TelefonosPersona extends Model
         'estado',
         'id_persona'
     ];
+    protected $visible =  [
+        'id',
+        'telefono',
+        'pais',
+        'id_persona'
+    ];
     protected $casts  = [
         'telefono' => "string",
         'pais' => 'string',

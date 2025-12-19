@@ -46,13 +46,13 @@ class PersonasService
         $persona =  $this->model::where("DUI", $data['DUI'])->first();
         if ($persona) {
             if ($persona->estado === 'activo') {
-                return $persona;
+                return $this->model::datos()->find($persona->id);
             } else {
                 $persona->update(['estado' => 'activo']);
-                return $persona;
+                return $this->model::datos()->find($persona->id);
             }
         }
-        return  $this->model::create($data);
+        return  $this->model::datos()->find($this->model::create($data)->id);
     }
 
 
@@ -61,21 +61,32 @@ class PersonasService
 
     /**
      * Crea una persona junto con su correo y teléfono asociados.
-     *
+     *@nota_random este metodo fue un dolor de cabeza totalmente, pero ya funciona correctamente
+     *             pero el muchacho queria meterse a programar ajajjajaja, bueno de esto se aprende....
+     * 
      * @param array $data
      * @return array
      */
-    public function crearPersonaCompleta(array $data)
+    public function createFully(array $data)
     {
-        return DB::transaction(function () use ($data) {
-            $correo = $this->correoService->create($data['correo_persona']);
-            $telefono = $this->telefonoService->create($data['telefono_persona']);
-            $persona = $this->create($data['persona']);
-            return [
-                'persona' => $persona,
-                'correo_persona' => $correo,
-                'telefono_persona' => $telefono
-            ];
+        return DB::transaction(callback: function () use ($data) {
+            $dataTelefono = $data['telefono']; // tienen que ser array de arrays
+            $dataCorreo = $data['email'];
+            $persona = $this->create($data);
+            $dataCorreo = array_map(function ($item) use ($persona) {
+                if (!array_key_exists('email', $item)) {
+                    return ['email' => $item[0]];
+                }
+                $item['id_persona'] = $persona->id;
+                return $item;
+            }, $dataCorreo);
+            $dataTelefono = array_map(function ($item) use ($persona) {
+                $item['id_persona'] = $persona->id;
+                return $item;
+            }, $dataTelefono);
+            $this->correoService->create(['massive' => $dataCorreo]);
+            $this->telefonoService->create(['massive' => $dataTelefono]);
+            return $this->model->datos()->findOrFail($persona->id);
         });
     }
 
@@ -98,7 +109,7 @@ class PersonasService
     {
         $persona = $this->model::findOrFail($id);
         $persona->update($data);
-        return $persona;
+        return $this->model::datos()->findOrFail($persona->id);
     }
 
 
@@ -109,7 +120,7 @@ class PersonasService
      * Desactiva una persona (soft delete manual).
      *
      * @param int $id
-     * @return Personas
+     * @return void
      * 
      * 
      * 
@@ -124,8 +135,6 @@ class PersonasService
         $persona->update([
             'estado' => 'inactivo'
         ]);
-
-        return $persona;
     }
 
 
@@ -146,22 +155,14 @@ class PersonasService
     public function activate(string $DUI)
     {
         $persona_restaurada = $this->model
-            ->query()
-            ->select(
-                'id',
-                'nombres',
-                'apellidos',
-                'direccion',
-                'DUI'
-            )
-            ->with(['correo_persona', 'telefono_persona'])
+            ->select(["estado", "id"])
             ->where("DUI", $DUI)
             ->firstOrFail();
         if ($persona_restaurada->estado === 'activo') {
-            return $persona_restaurada;
+            return $this->model::datos()->findOrFail($persona_restaurada->id);
         }
         $persona_restaurada->update(['estado' => 'activo']);
-        return $persona_restaurada;
+        return $this->model::datos()->findOrFail($persona_restaurada->id);
     }
 
 
@@ -202,7 +203,7 @@ class PersonasService
         return $this->model::query()
             ->datos()
             ->get();
-    }   
+    }
 }
 
 
