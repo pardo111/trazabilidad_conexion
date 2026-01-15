@@ -15,6 +15,10 @@ class Permisos extends Model
         'permisos',
         'estado'
     ];
+    protected $visible = [
+        "permisos",
+        "id"
+    ];
     protected $casts = [
         'permisos' => 'string',
         'estado' => 'string'

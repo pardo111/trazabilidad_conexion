@@ -5,6 +5,7 @@ namespace App\Services\personas_module;
 use App\Models\personas_module\Personas;
 use App\Services\personas_module\CorreoPersonaService;
 use App\Services\personas_module\TelefonosPersonaService;
+use ErrorException;
 use Illuminate\Support\Facades\DB;
 
 
@@ -14,17 +15,20 @@ class PersonasService
     private $model;
     private $correoService;
     private $telefonoService;
+    private $userService;
     /**
      * Servicio para gestionar las personas y sus datos asociados.
      */
     public function __construct(
         Personas $model,
         CorreoPersonaService $correoService,
-        TelefonosPersonaService $telefonoService
+        TelefonosPersonaService $telefonoService,
+        UserService $userService
     ) {
         $this->model = $model;
         $this->correoService = $correoService;
         $this->telefonoService = $telefonoService;
+        $this->userService = $userService;
     }
 
 
@@ -64,28 +68,34 @@ class PersonasService
      *@nota_random este metodo fue un dolor de cabeza totalmente, pero ya funciona correctamente
      *             pero el muchacho queria meterse a programar ajajjajaja, bueno de esto se aprende....
      * 
-     * @param array $data
-     * @return array
+     * @param  $data
+     * @return 
      */
-    public function createFully(array $data)
+
+    public function createFully($data)
     {
         return DB::transaction(callback: function () use ($data) {
-            $dataTelefono = $data['telefono']; // tienen que ser array de arrays
+            $dataTelefono = $data['telefonos'];
             $dataCorreo = $data['email'];
-            $persona = $this->create($data);
-            $dataCorreo = array_map(function ($item) use ($persona) {
-                if (!array_key_exists('email', $item)) {
-                    return ['email' => $item[0]];
-                }
-                $item['id_persona'] = $persona->id;
-                return $item;
-            }, $dataCorreo);
-            $dataTelefono = array_map(function ($item) use ($persona) {
-                $item['id_persona'] = $persona->id;
-                return $item;
-            }, $dataTelefono);
-            $this->correoService->create(['massive' => $dataCorreo]);
-            $this->telefonoService->create(['massive' => $dataTelefono]);
+            $persona = $this->create($data); //crea a la persona primero
+
+            $dataUser =   [
+                'email' => $data['email'],
+                'password' => $this->userService->generarPassword(),
+                'id_persona' => $persona->id,
+                'permisos' => $data['permisos']
+            ];
+
+            $user = $this->userService->create($dataUser);
+            $dataTelefono = array_map(function ($telefono) use ($persona) {
+                return [
+                    'telefono'   => $telefono,
+                    'id_persona' => $persona->id,
+                ];
+            }, $dataTelefono); //ordena array
+            // dd($dataTelefono);
+
+            $this->telefonoService->createMany($dataTelefono); //inserta los telefonos
             return $this->model->datos()->findOrFail($persona->id);
         });
     }
@@ -97,7 +107,6 @@ class PersonasService
      *
      * @param int $id
      * @param array $data
-     * @return Personas
      * 
      * 
      * @tested 2025-11-30
@@ -107,9 +116,13 @@ class PersonasService
      */
     public function update(int $id, array $data)
     {
+
+        $telefonos = $data['telefonos'] ?? [];
+        unset($data['telefonos']);
+
         $persona = $this->model::findOrFail($id);
+
         $persona->update($data);
-        return $this->model::datos()->findOrFail($persona->id);
     }
 
 

@@ -6,21 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\personas_module\CorreoPersonaRequest;
 use Illuminate\Http\Request;
 use \App\Services\personas_module\CorreoPersonaService;
-
-
-
-
+use App\Services\personas_module\UserService;
 
 class CorreoPersonaController extends Controller
 {
     private $correoPersonaService;
-    /**
+     /**
      * Constructor de la clase inyectando el servicio CorreoPersonaService
      */
     public function __construct(CorreoPersonaService $correoPersonaService)
     {
         $this->correoPersonaService = $correoPersonaService;
-    }
+ 
+        }
 
 
     /**

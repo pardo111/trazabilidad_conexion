@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Requests\personas_module;
+
+use Exception;
+use Illuminate\Foundation\Http\FormRequest;
+ 
+class CrearUsuarioRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'nombres'   => 'required|string|min:10|max:30',
+            'apellidos' => 'required|string|min:10|max:30',
+            'DUI'       => 'required|string|size:10',
+            'direccion' => 'required|string|max:300',
+            'email'     => 'required|email',
+            'telefonos' => 'required|array|min:1',
+            'telefonos.*' => 'required|string',
+            'permisos'  => 'required|integer',
+        ];
+    }
+
+
+    protected function invalidJson($request , Exception $exception)
+    {
+        return response()->json([
+            'message' => 'Error de validación',
+            'errors' => $exception->getMessage(),
+        ], 422);
+    }
+}

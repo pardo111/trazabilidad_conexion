@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('bitacora_usuarios', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('id_user');
+            $table->enum('method_http',['PUT','DELETE','POST','UPDATE','GET']);
+            $table->string('ip',15);
+            $table->string('dispositivo');
+            $table->text('token');
+            $table->string('endpoint_consumido');
             $table->timestamps();
         });
     }

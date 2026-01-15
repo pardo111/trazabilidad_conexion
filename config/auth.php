@@ -40,6 +40,10 @@ return [
             'driver' => 'jwt',
             'provider' => 'users',
         ],
+        // 'oauth' => [
+        //     'driver' => 'passport',
+        //     'provider' => 'users',
+        // ],
     ],
 
     /*
@@ -62,7 +66,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\personas_module\User::class),
+            'model' =>  App\Models\personas_module\User::class,
         ],
 
         // 'users' => [

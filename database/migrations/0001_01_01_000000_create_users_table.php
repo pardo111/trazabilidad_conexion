@@ -13,18 +13,18 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name')->unique();
+            $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->timestamps();
             $table->unsignedInteger('id_persona');
-
             $table->foreign('id_persona')
                 ->references('id')
                 ->on('personas')
                 ->onDelete('cascade');
-
-                
+            $table->enum("estado", allowed: ["ACTIVO", "INACTIVO"])->default("ACTIVO");
+            $table->text('foto_perfil')->nullable(true);
+            $table->timestamp('fecha_primer_acceso');
         });
     }
 

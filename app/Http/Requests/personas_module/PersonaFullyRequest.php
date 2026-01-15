@@ -24,7 +24,7 @@ class PersonaFullyRequest extends PersonasReq
     public function rules(): array
     {
         return array_merge(parent::rules(), [
-            "telefonos" => "array|required",
+            "telefonos" => "email|required",
             "correos" => "array|required",
             "telefonos.*" => "string",
             "correos.*" => "email"

@@ -5,13 +5,12 @@ namespace App\Services\personas_module;
 use App\Models\personas_module\User;
 use App\Services\personas_module\PersonasService;
 use Illuminate\Support\Facades\DB;
-
+use App\Services\personas_module\PermisosService;
 
 class UserService
 {
 
     private $model;
-    private $personasService;
     private $permisosService;
 
     /**
@@ -19,11 +18,9 @@ class UserService
      */
     public function __construct(
         User $model,
-        PersonasService $personasService,
         PermisosService $permisosService
     ) {
         $this->model = $model;
-        $this->personasService = $personasService;
         $this->permisosService = $permisosService;
     }
 
@@ -40,34 +37,59 @@ class UserService
     public function create(array $data)
     {
 
-        return DB::transaction(function () use ($data) {
-            $user = $this->model::where('name', $data['name'])->first();
-            if ($user) {
-                if ($user->estado === 'inactivo') {
-                    $user->update([
-                        'estado' => 'activo',
-                        ...$data
-                    ]);
-                    return $user->refresh()->datos()->first();
-                }
-                throw new \Exception("El nombre de usuario ya existe");
+        $user = $this->model::where('email', $data['email'])->first();
+        if ($user) {
+            if ($user->estado === 'inactivo') {
+                $user->update([
+                    'estado' => 'activo',
+                    ...$data
+                ]);
+                return $user->refresh()->datos()->first();
             }
-            $data['password'] = bcrypt($data['password']);
-            $permisos = $this->permisosService->create($data['permisos']);
-            $user->permisos()->attach($permisos->id);
-            $user = $this->model->create($data)->datos()->first();
-            $user->refresh();
-            return $user;
-        });
+            throw new \Exception("El nombre de usuario ya existe");
+        }
+        $data['password'] = bcrypt($data['password']);
+        $user = $this->model->create($data);
+        $permisos = $this->permisosService->create($data['permisos']);
+        $user->permisos()->attach($permisos->id);
+
+        $user->refresh();
+
+        return $user;
     }
 
 
-    public function createUserWithPersonaFully($data)
-    {
-        $persona=$this->personasService->createFully($data);
+
+
+
+    function generarPassword(
+        int $longitud = 12
+    ): string {
+        $mayusculas = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $minusculas = 'abcdefghijklmnopqrstuvwxyz';
+        $numeros    = '0123456789';
+        $simbolos   = '!@#$%^&*()-_=+[]{}<>?';
+
+        // Garantizar al menos uno de cada tipo
+        $password = [
+            $mayusculas[random_int(0, strlen($mayusculas) - 1)],
+            $numeros[random_int(0, strlen($numeros) - 1)],
+            $simbolos[random_int(0, strlen($simbolos) - 1)],
+        ];
+
+        // Pool completo
+        $todos = $mayusculas . $minusculas . $numeros . $simbolos;
+
+        // Rellenar el resto
+        for ($i = count($password); $i < $longitud; $i++) {
+            $password[] = $todos[random_int(0, strlen($todos) - 1)];
+        }
+
+        // Mezclar para evitar patrón fijo
+        shuffle($password);
+
+        return implode('', $password);
     }
-
-
 
 
     /**
@@ -126,7 +148,7 @@ class UserService
      */
     public function getById(int $id)
     {
-        return $this->model->datos()->findOrFail($id);
+        return $this->model->with(['persona.telefono_persona', 'permisos'])->findOrFail($id);
     }
 
 
@@ -153,12 +175,19 @@ class UserService
     {
         //ok aqui me toco averigar como funcionan los web sockets en laravel para emitir eventos
         //en efecto me toco usar ia para entender y aprender rapido
-        $usersPage = $this->model->datos->paginate($perPage);
+        $usersPage = $this->model->with(["persona" => function ($query) {
+            $query->select('id', 'nombres', 'apellidos');
+        }])->paginate($perPage);
         //broadcast(new \App\Events\UserList($usersPage));
         return $usersPage;
     }
 
 
+
+    public function getPermisos(String $email)
+    {
+        return $this->model->with(['permisos'])->first();
+    }
 
 
 

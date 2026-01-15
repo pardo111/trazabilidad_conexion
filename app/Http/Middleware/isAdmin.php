@@ -15,6 +15,16 @@ class isAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $user = auth('api')->user();
+        if (!$user) return response()->json(["message" => 'usuario no autenticado'], 401);
+
+        
+        $userPermisos = $user->permisos->pluck("permisos")->toArray();
+
+        if (!array_intersect(["admin"], $userPermisos)) {
+            return response()->json(["message" => 'usuario sin privilegios'], 403);
+        }
+
         return $next($request);
     }
 }

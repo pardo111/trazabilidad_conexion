@@ -25,9 +25,7 @@ class TelefonosPersonaService
      */
     public function create($data)
     {
-        if (array_key_exists('massive', $data)) {
-            return $this->model::insert($data['massive']);
-        }
+        
         $telefono = $this->model::where(column: 'telefono', operator: $data['telefono'])->first();
 
         if ($telefono) {
@@ -43,7 +41,10 @@ class TelefonosPersonaService
         return   $this->model::create($data);
     }
 
-
+    public function createMany(array $data)
+    {
+        return $this->model::insert($data);
+    }
 
 
 

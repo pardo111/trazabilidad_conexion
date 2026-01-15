@@ -26,7 +26,7 @@ return new class extends Migration
             $table->unsignedInteger("usuario_id");
             $table->foreign("usuario_id")
                 ->references("id")
-                ->on("usuarios")
+                ->on("users")
                 ->onDelete("cascade");
             $table->timestamps();
         });

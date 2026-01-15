@@ -20,8 +20,17 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var list<string>
      */
+    protected $visible = [
+        'email',
+        "id_persona",
+        "id",
+        "persona",
+        "permisos"
+    ];
+    protected $table = 'users'; // o el nombre REAL de la tabla
+
     protected $fillable = [
-        'name',
+        'email',
         'password',
         'id_persona'
     ];
@@ -64,32 +73,35 @@ class User extends Authenticatable implements JWTSubject
 
 
 
-
     /*
     relaciones de la entidad
      */
-    public function persona (){
-        return $this->belongsTo(Personas::class, 'id_persona',"id");
+    public function persona()
+    {
+        return $this->belongsTo(Personas::class, 'id_persona', "id");
     }
 
 
     public function permisos()
-{
-    return $this->belongsToMany(
-        Permisos::class,      
-        'usuarios_permisos', // Tabla pivote    
-        'id_user',            // FK local
-        'id_permisos'          // FK relacionada
-    );
-}
-
-
-    public function scopeDatos($query){
-        return $query->select('name','created_at')
-                    ->activo();
+    {
+        return $this->belongsToMany(
+            Permisos::class,
+            'usuarios_permisos', // Tabla pivote    
+            'id_user',            // FK local
+            'id_permisos'          // FK relacionada
+        );
     }
 
-    public function scopeActivo($query){
-        return $query->where('estado','activo');
+
+    public function scopeDatos($query)
+    {
+        return $query->select('email', 'created_at')
+            ->activo()
+            ->orderBy("id");
+    }
+
+    public function scopeActivo($query)
+    {
+        return $query->where('estado', 'activo');
     }
 }

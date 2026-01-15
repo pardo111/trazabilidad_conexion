@@ -19,7 +19,7 @@ return new class extends Migration
                 ->index()
                 ->unique();
             $table->string('pais',5)
-                ->nullable(false);
+                ->nullable(true);
             $table->enum(
                 'estado',
                 ['activo', 'inactivo']

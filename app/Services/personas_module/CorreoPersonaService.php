@@ -47,8 +47,6 @@ class CorreoPersonaService
             throw new \Exception("El correo ya está asociado a esta persona");
         }
         $correo = $this->model::create($data);
-
-
         return $this->model::datos()->findOrFail($correo->id);
     }
 

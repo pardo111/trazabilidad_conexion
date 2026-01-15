@@ -18,7 +18,7 @@ return new class extends Migration
             $table->decimal('longitud', 10, 7);
             $table->string('establecimiento');
             $table->string('direccion');
-            $table->enum("estado", ["ACTIVO", "INACTIVO"])->default("ACTIVO");
+            $table->enum("estado", allowed: ["ACTIVO", "INACTIVO"])->default("ACTIVO");
             $table->enum("tipo", ["bodega", "punto de venta", "almacen"])->default("punto de venta");
             $table->string("pais",12);
         });

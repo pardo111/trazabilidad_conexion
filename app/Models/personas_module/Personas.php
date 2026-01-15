@@ -28,8 +28,8 @@ class Personas extends Model
         'apellidos',
         'direccion',
         'DUI',
-        'correo_persona',
-        'telefono_persona'
+        'telefono_persona',
+        'user'
     ];
     protected $casts = [
         'nombres' => 'string',

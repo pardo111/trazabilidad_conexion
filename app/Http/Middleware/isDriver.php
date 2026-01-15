@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class isDriver
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $user = auth('api')->user();
+        if (!$user) return response()->json(["message" => 'usuario no autenticado'], 401);
+
+
+        $userPermisos = $user->permisos->pluck("permisos")->toArray();
+
+        if (!array_intersect(["driver"], $userPermisos)) {
+            return response()->json(["message" => 'usuario sin privilegios'], 403);
+        }
+
+        return $next($request);
+    }
+}
