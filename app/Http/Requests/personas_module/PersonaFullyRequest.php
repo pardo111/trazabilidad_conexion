@@ -2,11 +2,34 @@
 
 namespace App\Http\Requests\personas_module;
 
-use Illuminate\Foundation\Http\FormRequest;
+use OpenApi\Attributes as OA;
 
+#[OA\Schema(
+    schema: "PersonaFullyRequest",
+    title: "Persona Fully Request",
+    description: "Request para crear una persona con correos y teléfonos asociados",
+    required: ["telefonos","correos"],
+    properties: [
+        new OA\Property(
+            property: "telefonos",
+            type: "string",
+            example: "77778888",
+            description: "Teléfono principal de la persona"
+        ),
+        new OA\Property(
+            property: "correos",
+            type: "array",
+            description: "Listado de correos electrónicos asociados a la persona",
+            items: new OA\Items(
+                type: "string",
+                format: "email",
+                example: "correo@ejemplo.com"
+            )
+        )
+    ]
+)]
 class PersonaFullyRequest extends PersonasReq
 {
-
     public function prepareForValidation()
     {
         if ($this->has('email') && is_array($this->email)) {

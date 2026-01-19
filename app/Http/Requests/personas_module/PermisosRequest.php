@@ -4,7 +4,22 @@ namespace App\Http\Requests\personas_module;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use OpenApi\Attributes as OA;
 
+#[OA\Schema(
+    schema: "PermisosRequest",
+    title: "Permisos Request",
+    description: "Estructura de datos para crear, actualizar o activar permisos",
+    required: ["permisos"],
+    properties: [
+        new OA\Property(
+            property: "permisos",
+            type: "string",
+            example: "usuarios.create",
+            description: "Nombre o identificador del permiso"
+        )
+    ]
+)]
 class PermisosRequest extends FormRequest
 {
     /**
@@ -23,12 +38,11 @@ class PermisosRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "permisos"=>"string|required"
+            "permisos" => "string|required"
         ];
     }
 
-
-        protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator): void
+    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator): void
     {
         throw new HttpResponseException(
             response()->json([

@@ -13,7 +13,7 @@ class ProductosSeeder extends Seeder
      */
     public function run(): void
     {
-        Productosw::insert([
+        Productos::insert([
             [
                 'producto' => 'Maíz',
                 'descripcion' => 'Grano básico utilizado para consumo humano y animal',

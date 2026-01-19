@@ -22,6 +22,12 @@ class DatabaseSeeder extends Seeder
             PersonasSeeder::class,
             UserSeeder::class,
             UsuariosPermisosSeeder::class,
+            CategoriasSeeder::class,
+            ProductosSeeder::class,
+            CategoriasProductosSeeder::class,
+            LotesSeeder::class,
+            TratamientosSeeder::class,
+            TratamientosLotesSeeder::class,
             // Añade aquí cualquier otro seeder que necesites
         ]);
     }

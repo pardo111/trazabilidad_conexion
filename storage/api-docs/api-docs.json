@@ -1,0 +1,3197 @@
+{
+    "openapi": "3.0.0",
+    "paths": {
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Iniciar sesión",
+                "description": "Autentica al usuario y genera un JWT con permisos embebidos en el token.",
+                "operationId": "2bec4c35f713fc50c237b7e0afb7600d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "usuario@correo.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "secret123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login exitoso"
+                    },
+                    "401": {
+                        "description": "Credenciales inválidas"
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Usuario autenticado",
+                "description": "Retorna los datos del usuario actualmente autenticado.",
+                "operationId": "4279cd4c7958ff80eee28ae8f6b92b36",
+                "responses": {
+                    "200": {
+                        "description": "Usuario autenticado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/auth/logout": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Cerrar sesión",
+                "description": "Invalida el token JWT y elimina la cookie de autenticación.",
+                "operationId": "3c3e7140ff6cd862b06f32f4f58914cb",
+                "responses": {
+                    "200": {
+                        "description": "Logout exitoso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/auth/refresh": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Refrescar token",
+                "description": "Genera un nuevo token JWT a partir del token actual.",
+                "operationId": "5e3534ae65ce9217da4bdde573ad4b8a",
+                "responses": {
+                    "200": {
+                        "description": "Token renovado"
+                    },
+                    "401": {
+                        "description": "Token inválido o expirado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/correos-persona": {
+            "post": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Crear correo de persona",
+                "operationId": "8bfa40bbc412179aea5a5a1162bbe1e9",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CorreoPersonaRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Correo creado correctamente"
+                    },
+                    "400": {
+                        "description": "Error en la creación del correo"
+                    }
+                }
+            }
+        },
+        "/api/correos-persona/{id}": {
+            "delete": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Desactivar correo",
+                "operationId": "075fac3c1d566e9d10e02dee42cb3727",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Correo desactivado correctamente"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Actualizar correo de persona",
+                "operationId": "796ffcb1d25a049c873fccdf23e93396",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CorreoPersonaRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Correo actualizado correctamente"
+                    },
+                    "400": {
+                        "description": "Error al actualizar el correo"
+                    }
+                }
+            }
+        },
+        "/api/correos-persona/activate": {
+            "post": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Activar correo",
+                "operationId": "21f4fe8cef8b7be98476468f952556e0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "correo@ejemplo.com"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Correo activado correctamente"
+                    },
+                    "400": {
+                        "description": "Error al activar el correo"
+                    }
+                }
+            }
+        },
+        "/api/correos-persona/persona/{id}": {
+            "get": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Correos por persona",
+                "operationId": "c640aa841f7532aeaa09119956655a96",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de correos"
+                    }
+                }
+            }
+        },
+        "/api/correos-persona/email/{email}": {
+            "get": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Buscar por email",
+                "operationId": "a97de7419a6522cd44fea5e02a4e020c",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Correo encontrado"
+                    }
+                }
+            }
+        },
+        "/api/correos-persona/email-like/{email}": {
+            "get": {
+                "tags": [
+                    "Correos de Persona"
+                ],
+                "summary": "Buscar por email parcial",
+                "operationId": "391e4b8f2970fcc4eef74ec0c9636e84",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de correos encontrados"
+                    }
+                }
+            }
+        },
+        "/api/permisos": {
+            "get": {
+                "tags": [
+                    "Permisos"
+                ],
+                "summary": "Listar permisos",
+                "operationId": "c7c74d9c5cb6a2a6afe836a2e3263e85",
+                "responses": {
+                    "200": {
+                        "description": "Listado de permisos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Permisos"
+                ],
+                "summary": "Crear permisos",
+                "operationId": "5d6d794343749816855bd4e080baf773",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "permisos"
+                                ],
+                                "properties": {
+                                    "permisos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "crear_usuario",
+                                            "editar_usuario"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Permisos creados correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/permisos/{id}": {
+            "get": {
+                "tags": [
+                    "Permisos"
+                ],
+                "summary": "Obtener permiso por ID",
+                "operationId": "ec7507271b2ec0a4a5acface8b5de1cb",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Permiso encontrado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Permisos"
+                ],
+                "summary": "Desactivar permiso",
+                "operationId": "b4280f76c6dcbd24e9492d4f613ef89c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Permiso desactivado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Permisos"
+                ],
+                "summary": "Actualizar permiso",
+                "operationId": "d4b11d16119093bd321dfce437056b7c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "editar_usuario"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Permiso actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/permisos/activate": {
+            "post": {
+                "tags": [
+                    "Permisos"
+                ],
+                "summary": "Activar permisos",
+                "operationId": "d36e4bd0a37263e8ed1520e75f6806ac",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "permisos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "example": [
+                                            "crear_usuario"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Permisos activados"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/personas": {
+            "get": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Obtener todas las personas",
+                "description": "Obtiene el listado completo de personas",
+                "operationId": "9eda6f287724291f8f2bc08c845bed74",
+                "responses": {
+                    "200": {
+                        "description": "Listado obtenido"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Crear persona",
+                "description": "Crea un nuevo registro de persona",
+                "operationId": "18a0262d84231330bb210147a291c2ba",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PersonasReq"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Persona creada correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/personas/{id}": {
+            "get": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Obtener persona por ID",
+                "description": "Obtiene la información de una persona por su ID",
+                "operationId": "54c730a27db4deab4f192dc792b4b2d4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Persona encontrada"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Desactivar persona",
+                "description": "Desactiva (soft delete) una persona por ID",
+                "operationId": "e418f16e7586fcd836f1ea99ca2a0e39",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Persona desactivada"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Actualizar persona",
+                "description": "Actualiza los datos de una persona por ID",
+                "operationId": "912fee3ef3aed8545af201134a4fa2f3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdatePersonaRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Persona actualizada"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/personas/activate": {
+            "post": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Activar persona",
+                "description": "Activa una persona desactivada usando DUI",
+                "operationId": "9b9188e35f653f1c90bbb5b881176f46",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "DUI"
+                                ],
+                                "properties": {
+                                    "DUI": {
+                                        "type": "string",
+                                        "example": "01234567-8"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Persona activada"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/personas/fully": {
+            "post": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Crear persona completa",
+                "description": "Crea persona con relaciones completas (usuario, correos, teléfonos, etc.)",
+                "operationId": "7fcf77c404b87ec36e3bb1d6b2e8d0a3",
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Persona creada correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/telefonos-persona": {
+            "post": {
+                "tags": [
+                    "Teléfonos Persona"
+                ],
+                "summary": "Crear teléfono para persona",
+                "description": "Registra un número telefónico asociado a una persona",
+                "operationId": "0d40e1f14e9234bea62a0ec85ed64d6c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "persona_id",
+                                    "telefono"
+                                ],
+                                "properties": {
+                                    "persona_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "example": "78945612"
+                                    },
+                                    "principal": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Teléfono creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/telefonos-persona/{id}": {
+            "get": {
+                "tags": [
+                    "Teléfonos Persona"
+                ],
+                "summary": "Obtener teléfono por ID",
+                "description": "Obtiene un registro de teléfono por su ID",
+                "operationId": "56bdead0e6754a4f6fd6d75a5ee8a97b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Teléfono encontrado"
+                    },
+                    "404": {
+                        "description": "Teléfono no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Teléfonos Persona"
+                ],
+                "summary": "Eliminar teléfono",
+                "description": "Desactiva un número telefónico",
+                "operationId": "af4e882f5d2a2a752767fb3a7cbac6e4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Teléfono eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Teléfonos Persona"
+                ],
+                "summary": "Actualizar teléfono",
+                "description": "Actualiza un número telefónico por su ID",
+                "operationId": "385f3a3a39a86bcdf0dcc72c5b8ca574",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "telefono": {
+                                        "type": "string",
+                                        "example": "78945613"
+                                    },
+                                    "principal": {
+                                        "type": "boolean",
+                                        "example": false
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Teléfono actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/telefonos-persona/persona/{telefono}": {
+            "get": {
+                "tags": [
+                    "Teléfonos Persona"
+                ],
+                "summary": "Buscar persona por teléfono exacto",
+                "description": "Obtiene la persona asociada a un número telefónico exacto",
+                "operationId": "d054f567f58a9618cca9f2e2ca28f1ed",
+                "parameters": [
+                    {
+                        "name": "telefono",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Persona encontrada"
+                    },
+                    "404": {
+                        "description": "Número no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/telefonos-persona/persona-like/{telefono}": {
+            "get": {
+                "tags": [
+                    "Teléfonos Persona"
+                ],
+                "summary": "Buscar persona por teléfono parcial",
+                "description": "Obtiene personas cuyo teléfono coincida parcialmente",
+                "operationId": "8d9d2950d1de59d4c8a2463fd47bff5c",
+                "parameters": [
+                    {
+                        "name": "telefono",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Resultados encontrados"
+                    },
+                    "404": {
+                        "description": "No hay coincidencias"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/users": {
+            "get": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Listado paginado de usuarios",
+                "description": "Obtiene un listado paginado de usuarios",
+                "operationId": "982dad781e5d4e6d17655ffdda0e7950",
+                "responses": {
+                    "200": {
+                        "description": "Listado obtenido correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Crear usuario completo",
+                "description": "Crea un usuario junto con su persona asociada",
+                "operationId": "a3811c4c27b87f054f983f92fa56c2b1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrearUsuarioRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Usuario creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/users/{id}": {
+            "get": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Obtener usuario por ID",
+                "description": "Obtiene la información de un usuario por su ID",
+                "operationId": "5a30180e8850d8e908f539bd59ec6ebb",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Usuario encontrado"
+                    },
+                    "404": {
+                        "description": "Usuario no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Actualizar datos de persona",
+                "description": "Actualiza datos básicos de la persona asociada al usuario",
+                "operationId": "e385315086e40afdc8005dd1b34db4c0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdatePersonaRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Actualización exitosa"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/users/foto-perfil": {
+            "get": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Obtener foto de perfil",
+                "description": "Devuelve la foto de perfil del usuario autenticado",
+                "operationId": "89daff5468247157c93a1aa700f3c1e4",
+                "responses": {
+                    "200": {
+                        "description": "Imagen devuelta correctamente"
+                    },
+                    "404": {
+                        "description": "Foto no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Usuarios"
+                ],
+                "summary": "Guardar foto de perfil",
+                "description": "Guarda o reemplaza la foto de perfil del usuario autenticado",
+                "operationId": "9d243e9c18ea09ddc91b3a2af598b938",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "foto"
+                                ],
+                                "properties": {
+                                    "foto": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Foto actualizada correctamente"
+                    },
+                    "422": {
+                        "description": "Archivo inválido"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/categorias": {
+            "get": {
+                "tags": [
+                    "Categorías"
+                ],
+                "summary": "Obtener todas las categorías",
+                "operationId": "421356eb6982e36279100f0638af086b",
+                "responses": {
+                    "200": {
+                        "description": "Listado de categorías"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Categorías"
+                ],
+                "summary": "Crear una nueva categoría",
+                "operationId": "dbf5c87f0f9f6f066c23ffb2c33a4af3",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Fertilizantes"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "example": "Productos para nutrición vegetal"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Categoría creada correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            }
+        },
+        "/api/categorias/{id}": {
+            "get": {
+                "tags": [
+                    "Categorías"
+                ],
+                "summary": "Obtener una categoría por ID",
+                "operationId": "e35705abe940f11e13f46920e618cfea",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la categoría",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Categoría encontrada"
+                    },
+                    "404": {
+                        "description": "Categoría no encontrada"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Categorías"
+                ],
+                "summary": "Eliminar una categoría",
+                "operationId": "8d7ea2c924a378b87d839fb65b298aa0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la categoría",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Categoría eliminada correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Categorías"
+                ],
+                "summary": "Actualizar parcialmente una categoría",
+                "operationId": "5b776a09df7b3bbaf6694b8ac8859468",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la categoría",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Herbicidas"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "example": "Control de malezas"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Categoría actualizada correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno del servidor"
+                    }
+                }
+            }
+        },
+        "/api/lotes": {
+            "get": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Obtener todos los lotes",
+                "operationId": "439e25d04e1de0e2208c8635748b2130",
+                "responses": {
+                    "200": {
+                        "description": "Listado de lotes"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Crear un nuevo lote",
+                "operationId": "e2afc1d06b0e054270dd3e0a65e78816",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoteRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Lote creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/lotes/paginado": {
+            "get": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Obtener lotes paginados",
+                "operationId": "93bbb6cc9631c5b301016cc34ec0b777",
+                "responses": {
+                    "200": {
+                        "description": "Listado paginado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/lotes/{id}": {
+            "get": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Obtener un lote por ID",
+                "operationId": "f242308a7c1cc6554ba7efe09eadf531",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lote encontrado"
+                    },
+                    "404": {
+                        "description": "Lote no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Eliminar un lote",
+                "operationId": "c5eb898e2ad7c23fc0e5b46969aded07",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Lote eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Actualizar parcialmente un lote",
+                "operationId": "99959f2fd2f2ef6c9414764f2d2d495e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoteRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Lote actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/lotes/public/{code}": {
+            "get": {
+                "tags": [
+                    "Lotes públicos"
+                ],
+                "summary": "Obtener información pública del lote por código",
+                "operationId": "2a94918ffe1156c2e9b65585f6f0b85f",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Información pública del lote"
+                    },
+                    "404": {
+                        "description": "Lote no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/lotes/upload-photo": {
+            "post": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Subir foto asociada a un lote",
+                "operationId": "d520de59dbef5f23c9b7b1f233851217",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "foto",
+                                    "lote_id"
+                                ],
+                                "properties": {
+                                    "foto": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "lote_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Foto subida correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/lotes/{id}/photo": {
+            "get": {
+                "tags": [
+                    "Lotes"
+                ],
+                "summary": "Obtener foto del lote",
+                "operationId": "617b944426a09982e3eaab3e05caaa81",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Imagen del lote"
+                    },
+                    "404": {
+                        "description": "Imagen no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/productos": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener todos los productos",
+                "operationId": "cd2915743717e503e8be1a474aa54f18",
+                "responses": {
+                    "200": {
+                        "description": "Listado de productos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Crear un nuevo producto",
+                "operationId": "eb7a85fda559b082a9f2e8b4083dd0d1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Producto creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/productos/paginado": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener productos paginados",
+                "operationId": "eecd430fe71ae4974ca14dc1def951f5",
+                "responses": {
+                    "200": {
+                        "description": "Listado paginado de productos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/productos/{id}": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener un producto por ID",
+                "operationId": "07d2900e1a6d63f232c7f11e0a627596",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Producto encontrado"
+                    },
+                    "404": {
+                        "description": "Producto no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Eliminar un producto",
+                "operationId": "d5b66dd0b24a48b36c415bac42aa5991",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Producto eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Actualizar parcialmente un producto",
+                "operationId": "f7fb184f6b2eca069bd3e863b900be53",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProductosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Producto actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/tratamientos": {
+            "get": {
+                "tags": [
+                    "Tratamientos"
+                ],
+                "summary": "Obtener todos los tratamientos",
+                "operationId": "7912de3ddaeca696b19772a335a6edd8",
+                "responses": {
+                    "200": {
+                        "description": "Listado de tratamientos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Tratamientos"
+                ],
+                "summary": "Crear un nuevo tratamiento",
+                "operationId": "c1770cc99ef5c2d7dfc7359faf8eb94e",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TratamientosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Tratamiento creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/tratamientos/{id}": {
+            "get": {
+                "tags": [
+                    "Tratamientos"
+                ],
+                "summary": "Obtener un tratamiento por ID",
+                "operationId": "064e7e6ea667aaf1a441d11680fe3b75",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Tratamiento encontrado"
+                    },
+                    "404": {
+                        "description": "Tratamiento no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Tratamientos"
+                ],
+                "summary": "Eliminar un tratamiento",
+                "operationId": "2824fa4740c2052bd48636e9b1264d84",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Tratamiento eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Tratamientos"
+                ],
+                "summary": "Actualizar parcialmente un tratamiento",
+                "operationId": "8b99a748a7b0bafe1e57079aa4a27736",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TratamientosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Tratamiento actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/tratamientos-lotes": {
+            "post": {
+                "tags": [
+                    "Tratamientos por Lote"
+                ],
+                "summary": "Asignar tratamientos a un lote",
+                "operationId": "e8e8b31a84e88e7c96e5868826b61c1d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TratamientosLotesRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Tratamientos asignados correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/tratamientos-lotes/{id_lote}": {
+            "patch": {
+                "tags": [
+                    "Tratamientos por Lote"
+                ],
+                "summary": "Actualizar tratamientos asignados a un lote",
+                "operationId": "16ec2b314bea7d0b9ee67a04c774287d",
+                "parameters": [
+                    {
+                        "name": "id_lote",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TratamientosLotesRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Tratamientos actualizados"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/tratamientos-lotes/{id}": {
+            "delete": {
+                "tags": [
+                    "Tratamientos por Lote"
+                ],
+                "summary": "Eliminar un registro de tratamiento por lote",
+                "operationId": "62102ece68eb3133dbdb619c34055bf7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/tratamientos-lotes/lote/{lote_id}": {
+            "get": {
+                "tags": [
+                    "Tratamientos por Lote"
+                ],
+                "summary": "Obtener todos los tratamientos de un lote",
+                "operationId": "76f289b0a246cb74664ad22e75a644e9",
+                "parameters": [
+                    {
+                        "name": "lote_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Listado de tratamientos del lote"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/establecimientos": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener todos los establecimientos",
+                "operationId": "0e6ec16794b2a57c170ca6b27c6274b3",
+                "responses": {
+                    "200": {
+                        "description": "Listado de establecimientos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Crear un nuevo establecimiento",
+                "operationId": "f8d6d8bc1dfb65fe12377e767eb657c0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EstablecimientosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Establecimiento creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/establecimientos/page": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener establecimientos paginados",
+                "operationId": "301bfb0aabaafdf783a2daf93a2acaec",
+                "responses": {
+                    "200": {
+                        "description": "Listado paginado de establecimientos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/establecimientos/{id}": {
+            "get": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Obtener un establecimiento por ID",
+                "operationId": "5e5fa11d6427cc2adf04353c25b91cf8",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Establecimiento encontrado"
+                    },
+                    "404": {
+                        "description": "Establecimiento no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Eliminar un establecimiento",
+                "operationId": "879de79214305c7463f96fbbca203d7b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Establecimiento eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Establecimientos"
+                ],
+                "summary": "Actualizar parcialmente un establecimiento",
+                "operationId": "991a37c5de17587aa46537a497daff5a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EstablecimientosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Establecimiento actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/inventarios": {
+            "get": {
+                "tags": [
+                    "Inventarios"
+                ],
+                "summary": "Obtener todos los inventarios",
+                "operationId": "764bb3555f9c2a632bdcd21315cc76bc",
+                "responses": {
+                    "200": {
+                        "description": "Listado de inventarios"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Inventarios"
+                ],
+                "summary": "Crear un inventario",
+                "operationId": "bf9aa61670e9612445266977b61bdf02",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InventariosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Inventario creado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/inventarios/page": {
+            "get": {
+                "tags": [
+                    "Inventarios"
+                ],
+                "summary": "Obtener inventarios paginados",
+                "operationId": "2da3803d6fa2d1fc979d548297108278",
+                "responses": {
+                    "200": {
+                        "description": "Listado paginado de inventarios"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/inventarios/{id}": {
+            "get": {
+                "tags": [
+                    "Inventarios"
+                ],
+                "summary": "Obtener inventario por ID",
+                "operationId": "babe25a0d9a7d8429ded0a0b5d075f3e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Inventario encontrado"
+                    },
+                    "404": {
+                        "description": "Inventario no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Inventarios"
+                ],
+                "summary": "Eliminar un inventario",
+                "operationId": "06ac5be85a2f3e1ac057d051527918c0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Inventario eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Inventarios"
+                ],
+                "summary": "Actualizar parcialmente un inventario",
+                "operationId": "b36d66ff8946f6674e36a95db1e7000e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InventariosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Inventario actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/movimientos-inventarios": {
+            "get": {
+                "tags": [
+                    "Movimientos Inventarios"
+                ],
+                "summary": "Obtener todos los movimientos de inventario",
+                "operationId": "f9da024edc8161fdd7bb817ec9013d1d",
+                "responses": {
+                    "200": {
+                        "description": "Listado de movimientos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Movimientos Inventarios"
+                ],
+                "summary": "Registrar un movimiento de inventario",
+                "operationId": "1eda62c6eca7fbc442da0a075bf86d3b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MovimientosInventariosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Movimiento registrado correctamente"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/movimientos-inventarios/page": {
+            "get": {
+                "tags": [
+                    "Movimientos Inventarios"
+                ],
+                "summary": "Obtener movimientos de inventario paginados",
+                "operationId": "84c7a95d8c2a1b713af167970ae3c811",
+                "responses": {
+                    "200": {
+                        "description": "Listado paginado de movimientos"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/movimientos-inventarios/{id}": {
+            "get": {
+                "tags": [
+                    "Movimientos Inventarios"
+                ],
+                "summary": "Obtener un movimiento de inventario por ID",
+                "operationId": "250864eed6a6972d9d0567aeb69a2eb2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Movimiento encontrado"
+                    },
+                    "404": {
+                        "description": "Movimiento no encontrado"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Movimientos Inventarios"
+                ],
+                "summary": "Eliminar un movimiento de inventario",
+                "operationId": "0cb1e9805352dd6895e223405e85d7f9",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Movimiento eliminado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Movimientos Inventarios"
+                ],
+                "summary": "Actualizar parcialmente un movimiento de inventario",
+                "operationId": "f8cc364efb660b717566b877abb2071e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MovimientosInventariosRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Movimiento actualizado"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/registro-inventarios": {
+            "get": {
+                "tags": [
+                    "Registro Inventario"
+                ],
+                "summary": "Obtener el historial completo de registros de inventario",
+                "operationId": "33aa97b325e350c8b9b709dda9f4e62a",
+                "responses": {
+                    "200": {
+                        "description": "Listado completo del registro de inventarios"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        },
+        "/api/registro-inventarios/page": {
+            "get": {
+                "tags": [
+                    "Registro Inventario"
+                ],
+                "summary": "Obtener el historial de registros de inventario paginado",
+                "operationId": "4286caf08f163986ecdb72f421450a09",
+                "responses": {
+                    "200": {
+                        "description": "Listado paginado del registro de inventarios"
+                    },
+                    "500": {
+                        "description": "Error interno"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ActivatePersonaRequest": {
+                "title": "Activar Persona Request",
+                "description": "Datos necesarios para activar una persona mediante DUI",
+                "required": [
+                    "DUI"
+                ],
+                "properties": {
+                    "DUI": {
+                        "description": "Documento Único de Identidad de la persona",
+                        "type": "string",
+                        "maxLength": 10,
+                        "minLength": 10,
+                        "example": "01234567-8"
+                    }
+                },
+                "type": "object"
+            },
+            "CorreoPersonaRequest": {
+                "title": "Correo Persona Request",
+                "description": "Datos necesarios para registrar o actualizar el correo electrónico de una persona",
+                "required": [
+                    "email"
+                ],
+                "properties": {
+                    "email": {
+                        "description": "Correo electrónico de la persona",
+                        "type": "string",
+                        "format": "email",
+                        "example": "persona@correo.com"
+                    },
+                    "id_persona": {
+                        "description": "ID de la persona asociada al correo",
+                        "type": "integer",
+                        "example": 12,
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "CrearUsuarioRequest": {
+                "title": "Crear Usuario Request",
+                "description": "Estructura de datos necesaria para crear un usuario completo con persona, teléfonos y permisos",
+                "required": [
+                    "nombres",
+                    "apellidos",
+                    "DUI",
+                    "direccion",
+                    "email",
+                    "telefonos",
+                    "permisos"
+                ],
+                "properties": {
+                    "nombres": {
+                        "description": "Nombres de la persona",
+                        "type": "string",
+                        "maxLength": 30,
+                        "minLength": 10,
+                        "example": "Ricardo Antonio"
+                    },
+                    "apellidos": {
+                        "description": "Apellidos de la persona",
+                        "type": "string",
+                        "maxLength": 30,
+                        "minLength": 10,
+                        "example": "Presentacion Lopez"
+                    },
+                    "DUI": {
+                        "description": "Documento Único de Identidad",
+                        "type": "string",
+                        "maxLength": 10,
+                        "minLength": 10,
+                        "example": "0123456789"
+                    },
+                    "direccion": {
+                        "description": "Dirección de residencia",
+                        "type": "string",
+                        "maxLength": 300,
+                        "example": "Colonia Centro, San Salvador"
+                    },
+                    "email": {
+                        "description": "Correo electrónico del usuario",
+                        "type": "string",
+                        "format": "email",
+                        "example": "usuario@correo.com"
+                    },
+                    "telefonos": {
+                        "description": "Listado de teléfonos asociados a la persona",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "example": "78945612"
+                        },
+                        "minItems": 1
+                    },
+                    "permisos": {
+                        "description": "ID del permiso asignado al usuario",
+                        "type": "integer",
+                        "example": 1
+                    }
+                },
+                "type": "object"
+            },
+            "PermisosRequest": {
+                "title": "Permisos Request",
+                "description": "Estructura de datos para crear, actualizar o activar permisos",
+                "required": [
+                    "permisos"
+                ],
+                "properties": {
+                    "permisos": {
+                        "description": "Nombre o identificador del permiso",
+                        "type": "string",
+                        "example": "usuarios.create"
+                    }
+                },
+                "type": "object"
+            },
+            "PersonaFullyRequest": {
+                "title": "Persona Fully Request",
+                "description": "Request para crear una persona con correos y teléfonos asociados",
+                "required": [
+                    "telefonos",
+                    "correos"
+                ],
+                "type": "object",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PersonasReq"
+                    },
+                    {
+                        "properties": {
+                            "telefonos": {
+                                "description": "Teléfono principal de la persona",
+                                "type": "string",
+                                "example": "77778888"
+                            },
+                            "correos": {
+                                "description": "Listado de correos electrónicos asociados a la persona",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "format": "email",
+                                    "example": "correo@ejemplo.com"
+                                }
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "PersonasReq": {
+                "title": "Persona Base Request",
+                "description": "Datos base para la creación o actualización de una persona",
+                "required": [
+                    "nombres",
+                    "apellidos",
+                    "DUI",
+                    "direccion"
+                ],
+                "properties": {
+                    "nombres": {
+                        "description": "Nombres de la persona",
+                        "type": "string",
+                        "maxLength": 30,
+                        "example": "Juan Carlos"
+                    },
+                    "apellidos": {
+                        "description": "Apellidos de la persona",
+                        "type": "string",
+                        "maxLength": 30,
+                        "example": "Pérez López"
+                    },
+                    "DUI": {
+                        "description": "Documento Único de Identidad",
+                        "type": "string",
+                        "maxLength": 10,
+                        "example": "1234567890"
+                    },
+                    "direccion": {
+                        "description": "Dirección de residencia",
+                        "type": "string",
+                        "maxLength": 300,
+                        "example": "Colonia Escalón, San Salvador"
+                    }
+                },
+                "type": "object"
+            },
+            "TelefonoPersonaRequest": {
+                "title": "Registrar teléfono de persona",
+                "description": "Datos necesarios para asociar un teléfono a una persona",
+                "properties": {
+                    "telefono": {
+                        "description": "Número de teléfono de la persona",
+                        "type": "string",
+                        "example": "+50371234567"
+                    },
+                    "id_persona": {
+                        "description": "ID de la persona a la que pertenece el teléfono",
+                        "type": "integer",
+                        "minimum": 1,
+                        "example": 5
+                    },
+                    "pais": {
+                        "description": "Código o nombre del país del teléfono",
+                        "type": "string",
+                        "example": "SV"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdatePersonaRequest": {
+                "title": "Actualizar Persona",
+                "description": "Datos permitidos para la actualización parcial de una persona (PATCH)",
+                "properties": {
+                    "nombres": {
+                        "description": "Nombres de la persona",
+                        "type": "string",
+                        "maxLength": 30,
+                        "example": "Juan Carlos"
+                    },
+                    "apellidos": {
+                        "description": "Apellidos de la persona",
+                        "type": "string",
+                        "maxLength": 30,
+                        "example": "Pérez Gómez"
+                    },
+                    "DUI": {
+                        "description": "Documento Único de Identidad",
+                        "type": "string",
+                        "maxLength": 10,
+                        "example": "01234567-8"
+                    },
+                    "direccion": {
+                        "description": "Dirección de residencia",
+                        "type": "string",
+                        "maxLength": 300,
+                        "example": "Colonia Escalón, San Salvador"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateTelefonoPersonaRequest": {
+                "title": "Actualizar Teléfono de Persona",
+                "description": "Request para actualizar el teléfono de una persona",
+                "required": [
+                    "telefono"
+                ],
+                "properties": {
+                    "telefono": {
+                        "description": "Número de teléfono de la persona",
+                        "type": "string",
+                        "example": "+50312345678"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateUserRequest": {
+                "title": "Actualizar usuario y persona",
+                "description": "Datos para actualizar información del usuario y su persona asociada",
+                "properties": {
+                    "persona": {
+                        "required": [
+                            "nombres",
+                            "apellidos",
+                            "DUI"
+                        ],
+                        "properties": {
+                            "nombres": {
+                                "type": "string",
+                                "example": "Juan Carlos"
+                            },
+                            "apellidos": {
+                                "type": "string",
+                                "example": "Pérez López"
+                            },
+                            "DUI": {
+                                "type": "string",
+                                "example": "01234567-8"
+                            },
+                            "direccion": {
+                                "type": "string",
+                                "example": "Colonia Escalón, San Salvador",
+                                "nullable": true
+                            },
+                            "telefonos": {
+                                "type": "array",
+                                "items": {
+                                    "required": [
+                                        "telefono",
+                                        "pais"
+                                    ],
+                                    "properties": {
+                                        "telefono": {
+                                            "type": "string",
+                                            "example": "71234567"
+                                        },
+                                        "pais": {
+                                            "type": "string",
+                                            "example": "SV"
+                                        }
+                                    },
+                                    "type": "object"
+                                },
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "user": {
+                        "required": [
+                            "email"
+                        ],
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "format": "email",
+                                "example": "usuario@email.com"
+                            }
+                        },
+                        "type": "object"
+                    }
+                },
+                "type": "object"
+            },
+            "CategoriaRequest": {
+                "title": "Crear / Actualizar Categoría",
+                "description": "Datos necesarios para crear o actualizar una categoría de productos",
+                "required": [
+                    "categoria"
+                ],
+                "properties": {
+                    "categoria": {
+                        "type": "string",
+                        "maxLength": 255,
+                        "example": "Fertilizantes"
+                    }
+                },
+                "type": "object"
+            },
+            "LoteRequest": {
+                "title": "Crear / Actualizar Lote",
+                "description": "Datos necesarios para crear o actualizar un lote de producción",
+                "required": [
+                    "unidad_medida",
+                    "cantidad",
+                    "fecha_siembra",
+                    "producto_id",
+                    "persona_id"
+                ],
+                "properties": {
+                    "unidad_medida": {
+                        "type": "string",
+                        "maxLength": 50,
+                        "example": "kg"
+                    },
+                    "cantidad": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1500
+                    },
+                    "fecha_siembra": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-01-15"
+                    },
+                    "fecha_cosecha": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-04-20",
+                        "nullable": true
+                    },
+                    "producto_id": {
+                        "description": "ID del producto asociado al lote",
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "persona_id": {
+                        "description": "ID de la persona responsable del lote",
+                        "type": "integer",
+                        "example": 12
+                    }
+                },
+                "type": "object"
+            },
+            "ProductosRequest": {
+                "title": "Crear / Actualizar Producto",
+                "description": "Datos necesarios para crear o actualizar un producto",
+                "required": [
+                    "producto"
+                ],
+                "properties": {
+                    "producto": {
+                        "description": "Nombre del producto",
+                        "type": "string",
+                        "maxLength": 255,
+                        "example": "Fertilizante orgánico"
+                    }
+                },
+                "type": "object"
+            },
+            "TratamientosLotesRequest": {
+                "title": "Asignar tratamientos a un lote",
+                "description": "Datos necesarios para crear o actualizar los tratamientos de un lote",
+                "required": [
+                    "id_lote",
+                    "tratamientos"
+                ],
+                "properties": {
+                    "id_lote": {
+                        "description": "ID del lote al que se le asignan los tratamientos",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "tratamientos": {
+                        "description": "Lista de tratamientos a aplicar",
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "tratamiento_id",
+                                "fecha_aplicacion",
+                                "cantidad_aplicada",
+                                "unidad_medida"
+                            ],
+                            "properties": {
+                                "tratamiento_id": {
+                                    "description": "ID del tratamiento",
+                                    "type": "integer",
+                                    "example": 3
+                                },
+                                "fecha_aplicacion": {
+                                    "description": "Fecha de aplicación del tratamiento",
+                                    "type": "string",
+                                    "format": "date",
+                                    "example": "2026-01-20"
+                                },
+                                "cantidad_aplicada": {
+                                    "description": "Cantidad aplicada del tratamiento",
+                                    "type": "number",
+                                    "format": "float",
+                                    "example": 2.5
+                                },
+                                "unidad_medida": {
+                                    "description": "Unidad de medida de la cantidad aplicada",
+                                    "type": "string",
+                                    "enum": [
+                                        "kilogramos",
+                                        "litros",
+                                        "libras"
+                                    ],
+                                    "example": "litros"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "TratamientosRequest": {
+                "title": "Tratamiento",
+                "description": "Request para crear o actualizar un tratamiento",
+                "required": [
+                    "tratamiento",
+                    "tipo"
+                ],
+                "properties": {
+                    "tratamiento": {
+                        "description": "Nombre del tratamiento",
+                        "type": "string",
+                        "maxLength": 255,
+                        "example": "Fertilizante NPK"
+                    },
+                    "tipo": {
+                        "description": "Tipo de tratamiento",
+                        "type": "string",
+                        "maxLength": 100,
+                        "example": "Fertilizante"
+                    }
+                },
+                "type": "object"
+            },
+            "EstablecimientosRequest": {
+                "title": "Establecimiento",
+                "description": "Request para crear o actualizar un establecimiento",
+                "required": [
+                    "establecimiento"
+                ],
+                "properties": {
+                    "establecimiento": {
+                        "description": "Nombre del establecimiento",
+                        "type": "string",
+                        "maxLength": 255,
+                        "example": "Centro de Distribución San Salvador"
+                    }
+                },
+                "type": "object"
+            },
+            "InventariosRequest": {
+                "title": "Inventario",
+                "description": "Request para crear o actualizar un inventario",
+                "required": [
+                    "lote_id",
+                    "unidad_medida",
+                    "establecimiento_id",
+                    "cantidad_actual",
+                    "cantidad_minima",
+                    "cantidad_maxima"
+                ],
+                "properties": {
+                    "lote_id": {
+                        "description": "ID del lote al que pertenece el inventario",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "unidad_medida": {
+                        "description": "Unidad de medida del inventario",
+                        "type": "string",
+                        "enum": [
+                            "kilogramos",
+                            "litros",
+                            "libras"
+                        ],
+                        "example": "kilogramos"
+                    },
+                    "establecimiento_id": {
+                        "description": "ID del establecimiento donde se encuentra el inventario",
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "cantidad_actual": {
+                        "description": "Cantidad actual en inventario",
+                        "type": "number",
+                        "format": "float",
+                        "example": 100.5
+                    },
+                    "cantidad_minima": {
+                        "description": "Cantidad mínima permitida en inventario",
+                        "type": "number",
+                        "format": "float",
+                        "example": 50
+                    },
+                    "cantidad_maxima": {
+                        "description": "Cantidad máxima permitida en inventario",
+                        "type": "number",
+                        "format": "float",
+                        "example": 200
+                    },
+                    "estado": {
+                        "description": "Estado del inventario",
+                        "type": "string",
+                        "enum": [
+                            "activo",
+                            "inactivo"
+                        ],
+                        "example": "activo"
+                    }
+                },
+                "type": "object"
+            },
+            "MovimientosInventariosRequest": {
+                "title": "Movimiento de Inventario",
+                "description": "Request para crear o actualizar un movimiento de inventario",
+                "required": [
+                    "lote_id",
+                    "establecimiento_origen_id",
+                    "establecimiento_destino_id",
+                    "cantidad_movida",
+                    "tipo_movimiento",
+                    "fecha_movimiento",
+                    "usuario_id"
+                ],
+                "properties": {
+                    "lote_id": {
+                        "description": "ID del lote que se mueve",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "establecimiento_origen_id": {
+                        "description": "ID del establecimiento de origen",
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "establecimiento_destino_id": {
+                        "description": "ID del establecimiento de destino, debe ser diferente al de origen",
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "cantidad_movida": {
+                        "description": "Cantidad de inventario que se mueve",
+                        "type": "number",
+                        "format": "float",
+                        "example": 50.5
+                    },
+                    "tipo_movimiento": {
+                        "description": "Tipo de movimiento",
+                        "type": "string",
+                        "enum": [
+                            "ENTRADA",
+                            "SALIDA",
+                            "TRASLADO"
+                        ],
+                        "example": "TRASLADO"
+                    },
+                    "fecha_movimiento": {
+                        "description": "Fecha del movimiento",
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-01-18"
+                    },
+                    "observaciones": {
+                        "description": "Observaciones opcionales del movimiento",
+                        "type": "string",
+                        "example": "Movimiento por ajuste de inventario"
+                    },
+                    "estado": {
+                        "description": "Estado del movimiento",
+                        "type": "string",
+                        "enum": [
+                            "pendiente",
+                            "completado",
+                            "cancelado"
+                        ],
+                        "example": "pendiente"
+                    },
+                    "usuario_id": {
+                        "description": "ID del usuario que realiza el movimiento",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "fecha_llego": {
+                        "description": "Fecha en que el inventario llegó, debe ser igual o posterior a fecha_movimiento",
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-01-19"
+                    }
+                },
+                "type": "object"
+            },
+            "RegistroInventariosRequest": {
+                "title": "Registro de Inventario",
+                "description": "Request para registrar un cambio de inventario",
+                "required": [
+                    "inventario_id",
+                    "cantidad_anterior",
+                    "cantidad_nueva",
+                    "tipo_cambio",
+                    "usuario_id"
+                ],
+                "properties": {
+                    "inventario_id": {
+                        "description": "ID del inventario al que se le hace el registro",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "cantidad_anterior": {
+                        "description": "Cantidad previa en el inventario",
+                        "type": "number",
+                        "format": "float",
+                        "example": 50
+                    },
+                    "cantidad_nueva": {
+                        "description": "Nueva cantidad en el inventario",
+                        "type": "number",
+                        "format": "float",
+                        "example": 60
+                    },
+                    "tipo_cambio": {
+                        "description": "Tipo de cambio realizado",
+                        "type": "string",
+                        "enum": [
+                            "entrada",
+                            "salida",
+                            "ajuste"
+                        ],
+                        "example": "entrada"
+                    },
+                    "usuario_id": {
+                        "description": "ID del usuario que realiza el registro",
+                        "type": "integer",
+                        "example": 1
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Autenticación",
+            "description": "Endpoints relacionados con autenticación y sesión de usuarios"
+        },
+        {
+            "name": "Correos de Persona",
+            "description": "Gestión de correos electrónicos asociados a personas"
+        },
+        {
+            "name": "Permisos",
+            "description": "Gestión de permisos del sistema"
+        },
+        {
+            "name": "Personas",
+            "description": "Personas"
+        },
+        {
+            "name": "Teléfonos Persona",
+            "description": "Teléfonos Persona"
+        },
+        {
+            "name": "Usuarios",
+            "description": "Usuarios"
+        },
+        {
+            "name": "Categorías",
+            "description": "Categorías"
+        },
+        {
+            "name": "Lotes",
+            "description": "Lotes"
+        },
+        {
+            "name": "Lotes públicos",
+            "description": "Lotes públicos"
+        },
+        {
+            "name": "Productos",
+            "description": "Productos"
+        },
+        {
+            "name": "Tratamientos",
+            "description": "Tratamientos"
+        },
+        {
+            "name": "Tratamientos por Lote",
+            "description": "Tratamientos por Lote"
+        },
+        {
+            "name": "Establecimientos",
+            "description": "Establecimientos"
+        },
+        {
+            "name": "Inventarios",
+            "description": "Inventarios"
+        },
+        {
+            "name": "Movimientos Inventarios",
+            "description": "Movimientos Inventarios"
+        },
+        {
+            "name": "Registro Inventario",
+            "description": "Registro Inventario"
+        }
+    ]
+}

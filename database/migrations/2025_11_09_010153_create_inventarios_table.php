@@ -19,11 +19,15 @@ return new class extends Migration
                 ->references("id")
                 ->on("lotes")
                 ->onDelete("cascade");
+            $table->enum(
+                "unidad_medida",
+                ["kilogramos", "litros", "libras"]
+            );
             $table->unsignedInteger("establecimiento_id");
             $table->foreign("establecimiento_id")
                 ->references("id")
                 ->on("establecimientos")
-                ->onDelete("cascade");  
+                ->onDelete("cascade");
             $table->decimal('cantidad_actual', 8, 2);
             $table->decimal('cantidad_minima', 8, 2);
             $table->decimal('cantidad_maxima', 8, 2);

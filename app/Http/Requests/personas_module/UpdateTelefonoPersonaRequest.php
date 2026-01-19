@@ -3,26 +3,33 @@
 namespace App\Http\Requests\personas_module;
 
 use Illuminate\Foundation\Http\FormRequest;
+use OpenApi\Attributes as OA;
 
+#[OA\Schema(
+    schema: "UpdateTelefonoPersonaRequest",
+    title: "Actualizar Teléfono de Persona",
+    description: "Request para actualizar el teléfono de una persona",
+    required: ["telefono"],
+    properties: [
+        new OA\Property(
+            property: "telefono",
+            type: "string",
+            example: "+50312345678",
+            description: "Número de teléfono de la persona"
+        )
+    ]
+)]
 class UpdateTelefonoPersonaRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'telefono' => ['required', 'string', 'max:20'],
         ];
     }
 }

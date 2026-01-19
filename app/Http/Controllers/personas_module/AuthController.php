@@ -6,177 +6,107 @@ use App\Http\Controllers\Controller;
 use App\Services\personas_module\UserService;
 use Illuminate\Http\Request;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use OpenApi\Attributes as OA;
 
-
+#[OA\Tag(
+    name: "Autenticación",
+    description: "Endpoints relacionados con autenticación y sesión de usuarios"
+)]
 class AuthController extends Controller
 {
-
-    private $userService;
+    private UserService $userService;
 
     public function __construct(UserService $userService)
     {
         $this->userService = $userService;
     }
 
+    #[OA\Post(
+        path: "/api/auth/login",
+        summary: "Iniciar sesión",
+        description: "Autentica al usuario y genera un JWT con permisos embebidos en el token.",
+        tags: ["Autenticación"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: [
+                new OA\JsonContent(
+                    required: ["email","password"],
+                    properties: [
+                        new OA\Property(property: "email", type: "string", format: "email", example: "usuario@correo.com"),
+                        new OA\Property(property: "password", type: "string", format: "password", example: "secret123")
+                    ]
+                )
+            ]
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Login exitoso"),
+            new OA\Response(response: 401, description: "Credenciales inválidas")
+        ]
+    )]
     public function login(Request $request)
     {
-        //jalo los permisos para el token
         $userPermisos = $this->userService->getPermisos($request->email);
         $credentials = $request->only('email', 'password');
         $permisos = $userPermisos->permisos->pluck('permisos')->toArray();
 
-        if (! $token = JWTAuth::attempt($credentials)) {
-            return response()->json([
-                'message' => 'Credenciales inválidas'
-            ], 401);
+        if (!$token = JWTAuth::attempt($credentials)) {
+            return response()->json(['message' => 'Credenciales inválidas'], 401);
         }
 
-        $token = JWTAuth::claims([
-            'permisos' => $permisos,
-        ])->attempt($credentials);
+        $token = JWTAuth::claims(['permisos' => $permisos])->attempt($credentials);
 
-
-        return response()->json([
-            'message' => 'Login exitoso'
-        ], 200)->cookie(
-            'auth_token',          // name
-            $token,                // value
-            config('jwt.ttl'),     // minutes
-            '/',                   // path
-            null,                  // domain
-            false,                 // secure (true en prod)
-            true,                  // httpOnly
-            false,                 // raw
-            'lax'                  // sameSite
-        );
+        return response()->json(['message' => 'Login exitoso'], 200)
+            ->cookie('auth_token', $token, config('jwt.ttl'), '/', null, false, true, false, 'lax');
     }
 
+    #[OA\Get(
+        path: "/api/auth/me",
+        summary: "Usuario autenticado",
+        description: "Retorna los datos del usuario actualmente autenticado.",
+        tags: ["Autenticación"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Usuario autenticado"),
+            new OA\Response(response: 401, description: "No autenticado")
+        ]
+    )]
     public function me()
     {
         return response()->json(auth('api')->user());
     }
 
+    #[OA\Post(
+        path: "/api/auth/logout",
+        summary: "Cerrar sesión",
+        description: "Invalida el token JWT y elimina la cookie de autenticación.",
+        tags: ["Autenticación"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Logout exitoso")
+        ]
+    )]
     public function logout()
     {
         JWTAuth::invalidate(JWTAuth::getToken());
-
-        return response()->json([
-            'message' => 'Logout exitoso'
-        ])->cookie(
-            'auth_token',
-            '',
-            -1
-        );
+        return response()->json(['message' => 'Logout exitoso'])
+            ->cookie('auth_token', '', -1);
     }
 
-
+    #[OA\Post(
+        path: "/api/auth/refresh",
+        summary: "Refrescar token",
+        description: "Genera un nuevo token JWT a partir del token actual.",
+        tags: ["Autenticación"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Token renovado"),
+            new OA\Response(response: 401, description: "Token inválido o expirado")
+        ]
+    )]
     public function refresh()
     {
         $newToken = JWTAuth::refresh(JWTAuth::getToken());
-
-        return response()->json([
-            'message' => 'Token renovado'
-        ])->cookie(
-            'auth_token',
-            $newToken,
-            config('jwt.ttl'),
-            '/',
-            null,
-            false,
-            true,
-            'lax'
-        );
+        return response()->json(['message' => 'Token renovado'])
+            ->cookie('auth_token', $newToken, config('jwt.ttl'), '/', null, false, true, 'lax');
     }
-
-
-
-
-    //usando localstorage con bearer: token
-
-    /**
-     * Get a JWT via given credentials.
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-
-    // public function login(Request $request)
-    // {
-    //     try {
-    //         $credentials = $request->only('email', 'password');
-
-    //         if (! $token = JWTAuth::attempt($credentials)) {
-    //             return response()->json([
-    //                 'message' => 'Credenciales inválidas'
-    //             ], 401);
-    //         }
-
-    //         return response()->json([
-    //             'access_token' => $token,
-    //             'token_type' => 'bearer'
-    //         ]);
-    //     } catch (JWTException $e) {
-
-    //         return response()->json([
-    //             'message' => 'No se pudo crear el token'
-    //         ], 500);
-    //     }
-    // }
-
-
-    // /**
-    //  * Get the authenticated User.
-    //  *
-    //  * @return \Illuminate\Http\JsonResponse
-    //  */
-    // public function me()
-    // {
-    //     return response()->json(
-    //         JWTAuth::parseToken()->authenticate()
-    //     );
-    // }
-
-    // /**
-    //  * Log the user out (Invalidate the token).
-    //  *
-    //  * @return \Illuminate\Http\JsonResponse
-    //  */
-    // public function logout()
-    // {
-    //     JWTAuth::invalidate(JWTAuth::getToken());
-
-    //     return response()->json([
-    //         'message' => 'Sesión cerrada correctamente'
-    //     ]);
-    // }
-
-    // /**
-    //  * Refresh a token.
-    //  *
-    //  * @return \Illuminate\Http\JsonResponse
-    //  */
-    // public function refresh()
-    // {
-    //     $token = JWTAuth::refresh(JWTAuth::getToken());
-
-    //     return response()->json([
-    //         'access_token' => $token,
-    //         'token_type' => 'bearer'
-    //     ]);
-    // }
-
-    // /**
-    //  * Get the token array structure.
-    //  *
-    //  * @param  string $token
-    //  *
-    //  * @return \Illuminate\Http\JsonResponse
-    //  */
-    // protected function respondWithToken($token)
-    // {
-    //     return response()->json([
-    //         'access_token' => $token,
-    //         'token_type' => 'bearer',
-    //         'expires_in' => auth()->factory()->getTTL() * 60
-    //     ]);
-    // }
 }

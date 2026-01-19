@@ -19,7 +19,10 @@ class LotesService
 
     function create($data)
     {
-        return $this->model::create($data);
+        $codigo = substr(bin2hex(random_bytes(8)), 0, 16);
+        $data['codigo_consulta_datos']= $codigo;
+        $lote = $this->model::create($data);
+        return $lote;
     }
 
     function getAll()
@@ -50,5 +53,13 @@ class LotesService
         $categoria = $this->model->findOrFail($id);
         $categoria->update(['estado' => 'inactivo']);
         $categoria->save();
+    }
+
+    function publicInfo (string $code){
+        return $this->model
+        ->select(['id','fecha_siembra', 'fecha_cosecha','producto_id'])
+        ->with(['producto.categorias', 'tratamientos.tratamiento'])
+        ->where('codigo_consulta_datos',$code)
+        ->firstOrFail();
     }
 }

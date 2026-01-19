@@ -38,8 +38,7 @@ class InventariosService
 
     function update(int $id, $data)
     {
-        $categoria_modificada = $this->model->findOrFail($id);
-        $categoria_modificada->update($data);
+        
     }
 
     function delete(int $id)

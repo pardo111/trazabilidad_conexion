@@ -4,38 +4,39 @@ namespace App\Http\Controllers\personas_module;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\personas_module\CorreoPersonaRequest;
-use Illuminate\Http\Request;
-use \App\Services\personas_module\CorreoPersonaService;
-use App\Services\personas_module\UserService;
+use App\Services\personas_module\CorreoPersonaService;
+use OpenApi\Attributes as OA;
 
+#[OA\Tag(
+    name: "Correos de Persona",
+    description: "Gestión de correos electrónicos asociados a personas"
+)]
 class CorreoPersonaController extends Controller
 {
-    private $correoPersonaService;
-     /**
-     * Constructor de la clase inyectando el servicio CorreoPersonaService
-     */
+    private CorreoPersonaService $correoPersonaService;
+
     public function __construct(CorreoPersonaService $correoPersonaService)
     {
         $this->correoPersonaService = $correoPersonaService;
- 
-        }
+    }
 
-
-    /**
-     * Crear un nuevo correo para una persona
-     *
-     * @param CorreoPersonaRequest $request
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 201 correctamente
-     */
+    #[OA\Post(
+        path: "/api/correos-persona",
+        summary: "Crear correo de persona",
+        tags: ["Correos de Persona"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: [
+                new OA\JsonContent(ref: "#/components/schemas/CorreoPersonaRequest")
+            ]
+        ),
+        responses: [
+            new OA\Response(response: 201, description: "Correo creado correctamente"),
+            new OA\Response(response: 400, description: "Error en la creación del correo")
+        ]
+    )]
     public function create(CorreoPersonaRequest $request)
     {
-
         $data = $request->all();
         try {
             $correoPersona = $this->correoPersonaService->create(data: $data);
@@ -45,22 +46,24 @@ class CorreoPersonaController extends Controller
         }
     }
 
-
-
-    /**
-     * Actualizar un correo de una persona
-     *
-     * @param CorreoPersonaRequest $request
-     * @param int $id
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 200 correctamente.
-     */
-
+    #[OA\Patch(
+        path: "/api/correos-persona/{id}",
+        summary: "Actualizar correo de persona",
+        tags: ["Correos de Persona"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: [
+                new OA\JsonContent(ref: "#/components/schemas/CorreoPersonaRequest")
+            ]
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Correo actualizado correctamente"),
+            new OA\Response(response: 400, description: "Error al actualizar el correo")
+        ]
+    )]
     public function update(CorreoPersonaRequest $request, int $id)
     {
         $data = $request->all();
@@ -72,45 +75,46 @@ class CorreoPersonaController extends Controller
         }
     }
 
-
-
-
-
-    /**
-     * Eliminar (desactivar) un registro de CorreoPersona por ID
-     *
-     * @param int $id
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 204 correctamente.
-     */
+    #[OA\Delete(
+        path: "/api/correos-persona/{id}",
+        summary: "Desactivar correo",
+        tags: ["Correos de Persona"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(response: 204, description: "Correo desactivado correctamente")
+        ]
+    )]
     public function desactivate(int $id)
     {
         $this->correoPersonaService->desactivate($id);
         return response()->json([], 204);
     }
 
-
-    /**
-     * Activar un correo de una persona
-     *
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 200 correctamente.
-     */
+    #[OA\Post(
+        path: "/api/correos-persona/activate",
+        summary: "Activar correo",
+        tags: ["Correos de Persona"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: [
+                new OA\JsonContent(
+                    required: ["email"],
+                    properties: [
+                        new OA\Property(property: "email", type: "string", format: "email", example: "correo@ejemplo.com")
+                    ]
+                )
+            ]
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Correo activado correctamente"),
+            new OA\Response(response: 400, description: "Error al activar el correo")
+        ]
+    )]
     public function activate(CorreoPersonaRequest $request)
     {
         $email = $request->input('email');
-
         try {
             $correoPersona = $this->correoPersonaService->activate(email: $email);
             return response()->json(data: $correoPersona, status: 200);
@@ -119,69 +123,64 @@ class CorreoPersonaController extends Controller
         }
     }
 
-    /**
-     * Obtener correos por ID de persona
-     *
-     * @param int $id
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 200 correctamente.
-     */
+    #[OA\Get(
+        path: "/api/correos-persona/persona/{id}",
+        summary: "Correos por persona",
+        tags: ["Correos de Persona"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Listado de correos")
+        ]
+    )]
     public function findByPersonaId(int $id)
     {
         try {
             $correoPersona = $this->correoPersonaService->findByPersonaId($id);
-            return response()->json($correoPersona,  200);
+            return response()->json($correoPersona, 200);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }
 
-
-
-    /**
-     * Obtener personas por email
-     *
-     * @param string $email
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 200 correctamente.
-     */
+    #[OA\Get(
+        path: "/api/correos-persona/email/{email}",
+        summary: "Buscar por email",
+        tags: ["Correos de Persona"],
+        parameters: [
+            new OA\Parameter(name: "email", in: "path", required: true, schema: new OA\Schema(type: "string"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Correo encontrado")
+        ]
+    )]
     public function findByEmail(string $email)
     {
         try {
             $correoPersona = $this->correoPersonaService->findByEmail($email);
-            return response()->json($correoPersona,  200);
+            return response()->json($correoPersona, 200);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }
 
-    /**
-     * Obtener correos por email parcial
-     *
-     * @param string $email
-     * @return \Illuminate\Http\JsonResponse
-     * 
-     * 
-     * @tested 2025-12-02
-     * @status OK
-     * @tester Ricardo
-     * @notes Probado con Postman, retorna 200 correctamente.
-     */
+    #[OA\Get(
+        path: "/api/correos-persona/email-like/{email}",
+        summary: "Buscar por email parcial",
+        tags: ["Correos de Persona"],
+        parameters: [
+            new OA\Parameter(name: "email", in: "path", required: true, schema: new OA\Schema(type: "string"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Listado de correos encontrados")
+        ]
+    )]
     public function findByEmailLike(string $email)
     {
         try {
             $correoPersona = $this->correoPersonaService->findByEmailLike($email);
-            return response()->json($correoPersona,  200);
+            return response()->json($correoPersona, 200);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 400);
         }

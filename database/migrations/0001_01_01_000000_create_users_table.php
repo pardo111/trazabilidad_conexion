@@ -24,7 +24,8 @@ return new class extends Migration
                 ->onDelete('cascade');
             $table->enum("estado", allowed: ["ACTIVO", "INACTIVO"])->default("ACTIVO");
             $table->text('foto_perfil')->nullable(true);
-            $table->timestamp('fecha_primer_acceso');
+            $table->timestamp('fecha_primer_acceso')->nullable(true);
+            $table->string('google_id')->nullable();
         });
     }
 

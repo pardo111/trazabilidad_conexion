@@ -35,13 +35,13 @@ class TratamientosLotesService
 
     public function update(int $id,  array $tratamientos)
     {
-        $registro  = $this->model:: findOrFail($id);
+        $registro  = $this->model::findOrFail($id);
 
         $registro->update([
-                'cantidad_aplicada' => $tratamientos ['cantidad_aplicada'],
-                'fecha_aplicacion' => $tratamientos ['fecha_aplicacion'],
-                'unidad_medida'    => $tratamientos ['unidad_medida'],
-            ]);
+            'cantidad_aplicada' => $tratamientos['cantidad_aplicada'],
+            'fecha_aplicacion' => $tratamientos['fecha_aplicacion'],
+            'unidad_medida'    => $tratamientos['unidad_medida'],
+        ]);
     }
 
     public function delete(int $id)
@@ -51,5 +51,13 @@ class TratamientosLotesService
             ->update([
                 'estado' => 'inactivo'
             ]);
+    }
+
+    public function getAllLote(int $lote_id)
+    {
+        return $this->model
+            ->where('lote_id', $lote_id)
+            ->where('estado', 'activo')
+            ->get();
     }
 }

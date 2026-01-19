@@ -32,7 +32,7 @@ return new class extends Migration
                 ->on("establecimientos")
                 ->onDelete("cascade");
             $table->decimal('cantidad_movida', 8, 2);
-            $table->enum('tipo_movimiento', ['entrada', 'salida'])->default('entrada');
+            $table->enum('tipo_movimiento', ['ENTRADA', 'SALIDA','TRASLADO'])->default('entrada');
             $table->date('fecha_movimiento');
             $table->text("observaciones")->nullable();
             $table->enum('estado', ['pendiente', 'completado', 'cancelado'])->default('pendiente');

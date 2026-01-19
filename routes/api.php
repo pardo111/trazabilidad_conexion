@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Otp;
 use App\Http\Controllers\personas_module\AuthController;
 use App\Http\Controllers\personas_module\PersonasController;
@@ -27,9 +28,12 @@ Route::prefix('v1')->group(function () {
         Route::patch('/{id}', [UserController::class, 'update']);
     });
 
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
+
     Route::prefix('/reset-password')->group(function () {
-        Route::post('/reset', [Otp::class , 'resetWithOtp'] );
-        Route::post('/get-code', [Otp::class , 'sendOtp']);
+        Route::post('/reset', [Otp::class, 'resetWithOtp']);
+        Route::post('/get-code', [Otp::class, 'sendOtp']);
     });
 
     Route::prefix('/categorias')->group(function () {
@@ -98,6 +102,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/{id}', [LotesController::class, 'getById']);
         Route::patch('/{id}', [LotesController::class, 'update']);
         Route::delete('/{id}', [LotesController::class, 'delete']);
+        Route::get('/public/{codigo}', [LotesController::class, 'publicInfo' ]);
     });
     Route::prefix('telefonos_persona')->group(function () {
         //POST Routes
@@ -116,16 +121,20 @@ Route::prefix('v1')->group(function () {
     });
     Route::post('/login', [AuthController::class, 'login']);
 
+    Route::post('/foto-perfil', [UserController::class, 'guardarFotoPerfil']);
+    Route::get('/foto-perfil', [UserController::class, 'obtenerFotoPerfil']);
     Route::prefix('auth')
         ->middleware([
-            // 'jwt.cookie',
-            //  'jwt.auth',
-            //   'isAdmin', 
+            'jwt.cookie',
+            'jwt.auth',
+            'isAdmin',
             'RegistrarActividad:GET,POST,PATCH,DELETE'
         ])
         ->group(function () {
-            //jala
+
+
             Route::prefix('personas')->group(function () {
+
 
                 //POST Routes
                 Route::post('/', [PersonasController::class, 'create']);

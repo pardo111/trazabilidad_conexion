@@ -6,24 +6,53 @@ use App\Http\Controllers\Controller;
 use App\Models\registroInventario;
 use App\Services\rastreo_module\RegistroInventarios;
 use Illuminate\Http\Request;
+use OpenApi\Attributes as OA;
 
 class RegistroInventarioController extends Controller
 {
-   private RegistroInventarios $service;
+    private RegistroInventarios $service;
 
-   public function __construct(RegistroInventarios $service){
-        $this->service= $service;
-   }
+    public function __construct(RegistroInventarios $service){
+        $this->service = $service;
+    }
 
-
-   function getAll()
+    #[OA\Get(
+        path: "/api/registro-inventarios",
+        summary: "Obtener el historial completo de registros de inventario",
+        tags: ["Registro Inventario"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Listado completo del registro de inventarios"
+            ),
+            new OA\Response(
+                response: 500,
+                description: "Error interno"
+            )
+        ]
+    )]
+    public function getAll()
     {
         return $this->service->getAll();
     }
 
-    function getPage()
+    #[OA\Get(
+        path: "/api/registro-inventarios/page",
+        summary: "Obtener el historial de registros de inventario paginado",
+        tags: ["Registro Inventario"],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Listado paginado del registro de inventarios"
+            ),
+            new OA\Response(
+                response: 500,
+                description: "Error interno"
+            )
+        ]
+    )]
+    public function getPage()
     {
         return $this->service->getPage();
     }
-
 }

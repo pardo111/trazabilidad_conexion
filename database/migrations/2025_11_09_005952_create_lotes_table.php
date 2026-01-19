@@ -18,16 +18,18 @@ return new class extends Migration
                 "estado",
                 ["activo", "inactivo"]
             )
-                ->default("activo");
+                ->default("activo")->index();
             $table->enum(
                 "unidad_medida",
                 ["kilogramos", "litros", "libras"]
             )
-                ->default("kilogramos");
+                ->default("kilogramos")->index()    ;
+            $table->string('codigo_consulta_datos',20)->index()->unique();
             $table->decimal("cantidad", 8, 2);
             $table->date("fecha_siembra");
             $table->date("fecha_cosecha")->nullable();
             $table->unsignedInteger("producto_id");
+            $table->string('path_foto')->nullable(true);
             $table->foreign("producto_id")
                 ->references("id")
                 ->on("productos")
