@@ -160,7 +160,7 @@ class UserController extends Controller
     )]
     public function guardarFotoPerfil(Request $request)
     {
-        $request->validate(['foto' => 'required|image|max:2048']); // 2MB
+        $request->validate(['foto' => 'required|image']); // 2MB
         $user = Auth::user();
         $disk = Storage::disk('private');
         $basePath = hash('sha256', strtolower($user->email)) . '/' . hash('sha256', 'perfil');
@@ -176,6 +176,7 @@ class UserController extends Controller
         $disk->putFileAs($basePath, $request->file('foto'), 'profile.' . $extension);
 
         $user->foto_perfil = $newPath;
+        $user->touch();
         $user->save();
 
         return response()->json(['message' => 'Foto de perfil actualizada']);
@@ -192,9 +193,15 @@ class UserController extends Controller
             new OA\Response(response: 404, description: "Foto no encontrada")
         ]
     )]
-    public function obtenerFotoPerfil()
+    public function obtenerFotoPerfil(int $id_user)
     {
         $user = Auth::user();
+        if(!$user){
+            abort(404);
+        }
+
+        $user = $this->userService->getById($id_user);
+
         $disk = Storage::disk('private');
 
         if (!$user->foto_perfil || !$disk->exists($user->foto_perfil)) {

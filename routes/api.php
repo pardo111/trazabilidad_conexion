@@ -102,7 +102,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/{id}', [LotesController::class, 'getById']);
         Route::patch('/{id}', [LotesController::class, 'update']);
         Route::delete('/{id}', [LotesController::class, 'delete']);
-        Route::get('/public/{codigo}', [LotesController::class, 'publicInfo' ]);
+        Route::get('/public/{codigo}', [LotesController::class, 'publicInfo']);
     });
     Route::prefix('telefonos_persona')->group(function () {
         //POST Routes
@@ -121,18 +121,23 @@ Route::prefix('v1')->group(function () {
     });
     Route::post('/login', [AuthController::class, 'login']);
 
-    Route::post('/foto-perfil', [UserController::class, 'guardarFotoPerfil']);
-    Route::get('/foto-perfil', [UserController::class, 'obtenerFotoPerfil']);
     Route::prefix('auth')
         ->middleware([
             'jwt.cookie',
             'jwt.auth',
             'isAdmin',
-            'RegistrarActividad:GET,POST,PATCH,DELETE'
+            'RegistrarActividad:GET,POST,PATCH,DELETE',
+            // 'CSP'
         ])
         ->group(function () {
 
 
+            Route::post('/foto', [LotesController::class, 'uploadPhoto']);
+            Route::get('/foto/{id_lote}', [LotesController::class, 'getPhoto']);
+
+
+            Route::post('/foto-perfil', [UserController::class, 'guardarFotoPerfil']);
+            Route::get('/foto-perfil/{id_user}', [UserController::class, 'obtenerFotoPerfil']);
             Route::prefix('personas')->group(function () {
 
 

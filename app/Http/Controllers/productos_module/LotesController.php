@@ -242,9 +242,9 @@ class LotesController extends Controller
             new OA\Response(response: 404, description: "Imagen no encontrada")
         ]
     )]
-    public function getPhoto(int $id)
+    public function getPhoto(int $id_lote)
     {
-        $lote = Lotes::findOrFail($id);
+        $lote = Lotes::findOrFail($id_lote);
         $disk = Storage::disk('private');
 
         if (!$lote->path_foto || !$disk->exists($lote->path_foto)) {

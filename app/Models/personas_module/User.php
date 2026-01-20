@@ -25,7 +25,9 @@ class User extends Authenticatable implements JWTSubject
         "id_persona",
         "id",
         "persona",
-        "permisos"
+        "permisos",
+        'foto_perfil',
+        'updated_at'
     ];
     protected $table = 'users'; // o el nombre REAL de la tabla
 

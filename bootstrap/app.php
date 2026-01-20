@@ -20,13 +20,14 @@ try {
             health: '/up',
         )
         ->withMiddleware(function (Middleware $middleware) {
-            $middleware->append(HandleCors::class);
+            // $middleware->prepend(HandleCors::class);
             $middleware->alias([
                 'jwt.auth' => Authenticate::class,
                 'jwt.refresh' => RefreshToken::class,
                 'jwt.cookie' => JwtFromCookie::class, 
                 'isAdmin'=> isAdmin::class,
                 'RegistrarActividad'=>RegistrarActividad::class,
+                // 'CSP'=> \App\Http\Middleware\ContentSecurityPolicy::class,
             ]);
         })
         ->withExceptions(function (Exceptions $exceptions): void {
