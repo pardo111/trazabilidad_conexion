@@ -15,12 +15,78 @@ CREATE TABLE bitacora_db (
     INDEX idx_usuario_app (usuario_app_id),
     INDEX idx_fecha (fecha_evento)
 ) ENGINE=InnoDB;
-
 -- =========================================================
--- TRIGGERS
+-- TRIGGERS TRAZABILIDAD
 -- =========================================================
 
 DELIMITER $$
+
+-- ================= BLOQUEO DELETE =================
+
+CREATE TRIGGER bd_establecimientos
+BEFORE DELETE ON establecimientos
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar establecimientos';
+END$$
+
+CREATE TRIGGER bd_lotes
+BEFORE DELETE ON lotes
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar lotes';
+END$$
+
+CREATE TRIGGER bd_personas
+BEFORE DELETE ON personas
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar personas';
+END$$
+
+CREATE TRIGGER bd_tratamientos_lotes
+BEFORE DELETE ON tratamientos_lotes
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar tratamientos de lotes';
+END$$
+
+CREATE TRIGGER bd_users
+BEFORE DELETE ON users
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar usuarios';
+END$$
+
+CREATE TRIGGER bd_usuarios_permisos
+BEFORE DELETE ON usuarios_permisos
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar permisos de usuario';
+END$$
+
+CREATE TRIGGER bd_registro_inventarios
+BEFORE DELETE ON registro_inventarios
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar registros de inventario';
+END$$
+
+CREATE TRIGGER bd_movimientos_inventarios
+BEFORE DELETE ON movimientos_inventarios
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'No está permitido eliminar movimientos de inventario';
+END$$
+
 
 -- ================= ESTABLECIMIENTOS =================
 
@@ -28,14 +94,8 @@ CREATE TRIGGER bi_establecimientos
 BEFORE INSERT ON establecimientos
 FOR EACH ROW
 BEGIN
-    INSERT INTO bitacora_db (
-        tabla, accion, registro_id, fecha_evento
-    ) VALUES (
-        'establecimientos',
-        'INSERT',
-        NULL,
-        NOW()
-    );
+    INSERT INTO bitacora_db (tabla, accion, registro_id, fecha_evento)
+    VALUES ('establecimientos', 'INSERT', NULL, NOW());
 END$$
 
 CREATE TRIGGER bu_establecimientos
@@ -44,23 +104,17 @@ FOR EACH ROW
 BEGIN
     INSERT INTO bitacora_db (
         tabla, accion, registro_id,
-        valores_antes, valores_despues,
-        fecha_evento
+        valores_antes, valores_despues, fecha_evento
     ) VALUES (
         'establecimientos',
         'UPDATE',
         OLD.id,
-        JSON_OBJECT(
-            'estado', OLD.estado,
-            'direccion', OLD.direccion
-        ),
-        JSON_OBJECT(
-            'estado', NEW.estado,
-            'direccion', NEW.direccion
-        ),
+        JSON_OBJECT('estado', OLD.estado, 'direccion', OLD.direccion),
+        JSON_OBJECT('estado', NEW.estado, 'direccion', NEW.direccion),
         NOW()
     );
 END$$
+
 
 -- ================= LOTES =================
 
@@ -78,23 +132,17 @@ FOR EACH ROW
 BEGIN
     INSERT INTO bitacora_db (
         tabla, accion, registro_id,
-        valores_antes, valores_despues,
-        fecha_evento
+        valores_antes, valores_despues, fecha_evento
     ) VALUES (
         'lotes',
         'UPDATE',
         OLD.id,
-        JSON_OBJECT(
-            'estado', OLD.estado,
-            'cantidad', OLD.cantidad
-        ),
-        JSON_OBJECT(
-            'estado', NEW.estado,
-            'cantidad', NEW.cantidad
-        ),
+        JSON_OBJECT('estado', OLD.estado, 'cantidad', OLD.cantidad),
+        JSON_OBJECT('estado', NEW.estado, 'cantidad', NEW.cantidad),
         NOW()
     );
 END$$
+
 
 -- ================= PERSONAS =================
 
@@ -112,8 +160,7 @@ FOR EACH ROW
 BEGIN
     INSERT INTO bitacora_db (
         tabla, accion, registro_id,
-        valores_antes, valores_despues,
-        fecha_evento
+        valores_antes, valores_despues, fecha_evento
     ) VALUES (
         'personas',
         'UPDATE',
@@ -123,6 +170,7 @@ BEGIN
         NOW()
     );
 END$$
+
 
 -- ================= TRATAMIENTOS LOTES =================
 
@@ -140,23 +188,17 @@ FOR EACH ROW
 BEGIN
     INSERT INTO bitacora_db (
         tabla, accion, registro_id,
-        valores_antes, valores_despues,
-        fecha_evento
+        valores_antes, valores_despues, fecha_evento
     ) VALUES (
         'tratamientos_lotes',
         'UPDATE',
         OLD.id,
-        JSON_OBJECT(
-            'estado', OLD.estado,
-            'cantidad_aplicada', OLD.cantidad_aplicada
-        ),
-        JSON_OBJECT(
-            'estado', NEW.estado,
-            'cantidad_aplicada', NEW.cantidad_aplicada
-        ),
+        JSON_OBJECT('estado', OLD.estado, 'cantidad_aplicada', OLD.cantidad_aplicada),
+        JSON_OBJECT('estado', NEW.estado, 'cantidad_aplicada', NEW.cantidad_aplicada),
         NOW()
     );
 END$$
+
 
 -- ================= USERS =================
 
@@ -174,51 +216,17 @@ FOR EACH ROW
 BEGIN
     INSERT INTO bitacora_db (
         tabla, accion, registro_id,
-        valores_antes, valores_despues,
-        fecha_evento
+        valores_antes, valores_despues, fecha_evento
     ) VALUES (
         'users',
         'UPDATE',
         OLD.id,
-        JSON_OBJECT(
-            'estado', OLD.estado,
-            'email', OLD.email
-        ),
-        JSON_OBJECT(
-            'estado', NEW.estado,
-            'email', NEW.email
-        ),
+        JSON_OBJECT('estado', OLD.estado, 'email', OLD.email),
+        JSON_OBJECT('estado', NEW.estado, 'email', NEW.email),
         NOW()
     );
 END$$
 
--- ================= USUARIOS PERMISOS =================
-
-CREATE TRIGGER bi_usuarios_permisos
-BEFORE INSERT ON usuarios_permisos
-FOR EACH ROW
-BEGIN
-    INSERT INTO bitacora_db (tabla, accion, fecha_evento)
-    VALUES ('usuarios_permisos','INSERT',NOW());
-END$$
-
-CREATE TRIGGER bu_usuarios_permisos
-BEFORE UPDATE ON usuarios_permisos
-FOR EACH ROW
-BEGIN
-    INSERT INTO bitacora_db (
-        tabla, accion, registro_id,
-        valores_antes, valores_despues,
-        fecha_evento
-    ) VALUES (
-        'usuarios_permisos',
-        'UPDATE',
-        OLD.id,
-        JSON_OBJECT('estado', OLD.estado),
-        JSON_OBJECT('estado', NEW.estado),
-        NOW()
-    );
-END$$
 
 -- ================= INVENTARIOS =================
 
@@ -231,8 +239,7 @@ BEGIN
     SELECT cantidad_actual
     INTO stock_actual
     FROM inventarios
-    WHERE producto_id = NEW.producto_id
-      AND local_id = NEW.local_id
+    WHERE id = NEW.inventario_id
     FOR UPDATE;
 
     IF stock_actual IS NULL THEN
@@ -240,7 +247,7 @@ BEGIN
         SET MESSAGE_TEXT = 'Inventario no existe';
     END IF;
 
-    IF stock_actual < NEW.cantidad THEN
+    IF NEW.tipo_cambio = 'salida' AND stock_actual < NEW.cantidad_nueva THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Stock insuficiente';
     END IF;
@@ -251,61 +258,9 @@ AFTER INSERT ON registro_inventarios
 FOR EACH ROW
 BEGIN
     UPDATE inventarios
-    SET cantidad_actual = cantidad_actual - NEW.cantidad
-    WHERE producto_id = NEW.producto_id
-      AND local_id = NEW.local_id;
+    SET cantidad_actual = NEW.cantidad_nueva
+    WHERE id = NEW.inventario_id;
 END$$
 
-CREATE TRIGGER bi_movimientos_inventarios
-BEFORE INSERT ON movimientos_inventarios
-FOR EACH ROW
-BEGIN
-    DECLARE stock_origen DECIMAL(10,2);
-
-    IF NEW.tipo IN ('SALIDA','TRASLADO') THEN
-        SELECT cantidad_actual
-        INTO stock_origen
-        FROM inventarios
-        WHERE producto_id = NEW.producto_id
-          AND local_id = NEW.local_origen_id
-        FOR UPDATE;
-
-        IF stock_origen < NEW.cantidad THEN
-            SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Stock insuficiente en origen';
-        END IF;
-    END IF;
-END$$
-
-CREATE TRIGGER ai_movimientos_inventarios
-AFTER INSERT ON movimientos_inventarios
-FOR EACH ROW
-BEGIN
-    IF NEW.tipo = 'ENTRADA' THEN
-        UPDATE inventarios
-        SET cantidad_actual = cantidad_actual + NEW.cantidad
-        WHERE producto_id = NEW.producto_id
-          AND local_id = NEW.local_destino_id;
-    END IF;
-
-    IF NEW.tipo = 'SALIDA' THEN
-        UPDATE inventarios
-        SET cantidad_actual = cantidad_actual - NEW.cantidad
-        WHERE producto_id = NEW.producto_id
-          AND local_id = NEW.local_origen_id;
-    END IF;
-
-    IF NEW.tipo = 'TRASLADO' THEN
-        UPDATE inventarios
-        SET cantidad_actual = cantidad_actual - NEW.cantidad
-        WHERE producto_id = NEW.producto_id
-          AND local_id = NEW.local_origen_id;
-
-        UPDATE inventarios
-        SET cantidad_actual = cantidad_actual + NEW.cantidad
-        WHERE producto_id = NEW.producto_id
-          AND local_id = NEW.local_destino_id;
-    END IF;
-END$$
 
 DELIMITER ;

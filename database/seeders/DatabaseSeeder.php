@@ -31,6 +31,8 @@ class DatabaseSeeder extends Seeder
             TelefonosPersonaSeeder::class,
             InventariosSeeder::class,
             MovimientosInventariosSeeder::class,
+            Departamento::class,
+            Municipio::class,
         ]);
     }
 }

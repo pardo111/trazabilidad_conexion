@@ -18,8 +18,9 @@ class PersonasSeeder extends Seeder
         DB::table('personas')->insert([
             'nombres'   => 'Ricardo',
             'apellidos' => 'Press',
-            'DUI'       =>'06414555-3',
-            'direccion' => 'mi casita'
+            'DUI'       => '06414555-3',
+            'direccion' => 'mi casita',
+            'municipio_id' => random_int(1, 262)
         ]);
         $faker = Faker::create('es_ES');
 
@@ -28,7 +29,8 @@ class PersonasSeeder extends Seeder
                 'nombres'   => $faker->firstName,
                 'apellidos' => $faker->lastName,
                 'DUI'       => $faker->unique()->numerify('#######-#'),
-                'direccion' => $faker->address
+                'direccion' => $faker->address,
+                'municipio_id' => random_int(1, 262)
             ]);
         }
     }
