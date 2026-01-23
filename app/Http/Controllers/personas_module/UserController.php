@@ -66,7 +66,7 @@ class UserController extends Controller
     public function create(CrearUsuarioRequest $request)
     {
         try {
-            $data = $request->all();
+            $data = $request->validated();
             $nuevo_usuario = $this->personasService->createFully($data);
             return response()->json($nuevo_usuario, 201);
         } catch (\Throwable $th) {

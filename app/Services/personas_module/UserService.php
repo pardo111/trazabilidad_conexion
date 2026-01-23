@@ -36,8 +36,9 @@ class UserService
      */
     public function create(array $data)
     {
-
+        //verificar si el usuario ya existe
         $user = $this->model::where('email', $data['email'])->first();
+
         if ($user) {
             if ($user->estado === 'inactivo') {
                 $user->update([
@@ -48,11 +49,18 @@ class UserService
             }
             throw new \Exception("El nombre de usuario ya existe");
         }
+        // creacion de password aleatorio
+        $caracteres = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}<>?';
+        $longitud = 16;
+        $password = '';
+        for ($i = 0; $i < $longitud; $i++) {
+            $password .= $caracteres[random_int(0, strlen($caracteres) - 1)];
+        }
+        $data['password'] = $password;
         $data['password'] = bcrypt($data['password']);
         $user = $this->model->create($data);
         $permisos = $this->permisosService->create($data['permisos']);
         $user->permisos()->attach($permisos->id);
-
         $user->refresh();
 
         return $user;

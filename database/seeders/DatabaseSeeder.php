@@ -15,7 +15,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
        $this->call([
             PermisosSeeder::class,
@@ -28,7 +27,10 @@ class DatabaseSeeder extends Seeder
             LotesSeeder::class,
             TratamientosSeeder::class,
             TratamientosLotesSeeder::class,
-            // Añade aquí cualquier otro seeder que necesites
+            EstablecimientosSeeder::class,
+            TelefonosPersonaSeeder::class,
+            InventariosSeeder::class,
+            MovimientosInventariosSeeder::class,
         ]);
     }
 }

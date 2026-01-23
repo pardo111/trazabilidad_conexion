@@ -23,7 +23,7 @@ class PersonasSeeder extends Seeder
         ]);
         $faker = Faker::create('es_ES');
 
-        for ($i = 0; $i < 20; $i++) {
+        for ($i = 0; $i < 24; $i++) {
             DB::table('personas')->insert([
                 'nombres'   => $faker->firstName,
                 'apellidos' => $faker->lastName,
