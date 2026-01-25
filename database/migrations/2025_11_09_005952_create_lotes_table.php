@@ -24,7 +24,6 @@ return new class extends Migration
                 ["kilogramos", "litros", "libras"]
             )
                 ->default("kilogramos")->index()    ;
-            $table->string('codigo_consulta_datos',20)->index()->unique();
             $table->decimal("cantidad", 8, 2);
             $table->date("fecha_siembra");
             $table->date("fecha_cosecha")->nullable();

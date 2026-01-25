@@ -19,7 +19,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-0o1',
                 'cantidad' => 120.50,
                 'fecha_siembra' => '2024-01-10',
                 'fecha_cosecha' => null,
@@ -31,8 +30,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-o02',
-                'cantidad' => 98.75,
+                 'cantidad' => 98.75,
                 'fecha_siembra' => '2024-01-12',
                 'fecha_cosecha' => null,
                 'producto_id' => 2,
@@ -43,7 +41,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-o03',
                 'cantidad' => 140.00,
                 'fecha_siembra' => '2024-01-15',
                 'fecha_cosecha' => null,
@@ -55,8 +52,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-0o4',
-                'cantidad' => 75.20,
+                 'cantidad' => 75.20,
                 'fecha_siembra' => '2024-01-18',
                 'fecha_cosecha' => null,
                 'producto_id' => 4,
@@ -67,7 +63,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-0o5',
                 'cantidad' => 210.00,
                 'fecha_siembra' => '2024-01-20',
                 'fecha_cosecha' => null,
@@ -79,8 +74,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-0o6',
-                'cantidad' => 88.40,
+                 'cantidad' => 88.40,
                 'fecha_siembra' => '2024-01-22',
                 'fecha_cosecha' => null,
                 'producto_id' => 6,
@@ -91,7 +85,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-0o7',
                 'cantidad' => 160.90,
                 'fecha_siembra' => '2024-01-25',
                 'fecha_cosecha' => null,
@@ -103,7 +96,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-008',
                 'cantidad' => 134.60,
                 'fecha_siembra' => '2024-01-28',
                 'fecha_cosecha' => null,
@@ -115,8 +107,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-009',
-                'cantidad' => 99.99,
+                 'cantidad' => 99.99,
                 'fecha_siembra' => '2024-01-30',
                 'fecha_cosecha' => null,
                 'producto_id' => 9,
@@ -127,7 +118,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-010',
                 'cantidad' => 180.00,
                 'fecha_siembra' => '2024-02-01',
                 'fecha_cosecha' => null,
@@ -141,7 +131,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-011',
                 'cantidad' => 110.10,
                 'fecha_siembra' => '2024-02-03',
                 'fecha_cosecha' => null,
@@ -153,8 +142,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-012',
-                'cantidad' => 95.30,
+                 'cantidad' => 95.30,
                 'fecha_siembra' => '2024-02-05',
                 'fecha_cosecha' => null,
                 'producto_id' => 12,
@@ -165,7 +153,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-013',
                 'cantidad' => 155.00,
                 'fecha_siembra' => '2024-02-08',
                 'fecha_cosecha' => null,
@@ -177,8 +164,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-014',
-                'cantidad' => 70.45,
+                 'cantidad' => 70.45,
                 'fecha_siembra' => '2024-02-10',
                 'fecha_cosecha' => null,
                 'producto_id' => 14,
@@ -189,7 +175,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-015',
                 'cantidad' => 200.00,
                 'fecha_siembra' => '2024-02-12',
                 'fecha_cosecha' => null,
@@ -201,7 +186,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-016',
                 'cantidad' => 130.80,
                 'fecha_siembra' => '2024-02-15',
                 'fecha_cosecha' => null,
@@ -213,7 +197,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-017',
                 'cantidad' => 165.90,
                 'fecha_siembra' => '2024-02-18',
                 'fecha_cosecha' => null,
@@ -225,7 +208,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-018',
                 'cantidad' => 102.35,
                 'fecha_siembra' => '2024-02-20',
                 'fecha_cosecha' => null,
@@ -237,7 +219,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-019',
                 'cantidad' => 190.00,
                 'fecha_siembra' => '2024-02-22',
                 'fecha_cosecha' => null,
@@ -249,7 +230,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-020',
                 'cantidad' => 145.75,
                 'fecha_siembra' => '2024-02-25',
                 'fecha_cosecha' => null,
@@ -261,7 +241,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-001',
                 'cantidad' => 125.50,
                 'fecha_siembra' => '2024-01-15',
                 'fecha_cosecha' => null,
@@ -273,8 +252,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'litros',
-                'codigo_consulta_datos' => 'LOT-002',
-                'cantidad' => 80.00,
+                 'cantidad' => 80.00,
                 'fecha_siembra' => '2023-11-20',
                 'fecha_cosecha' => '2024-02-25',
                 'producto_id' => 2,
@@ -285,7 +263,6 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'inactivo',
                 'unidad_medida' => 'libras',
-                'codigo_consulta_datos' => 'LOT-003',
                 'cantidad' => 300.75,
                 'fecha_siembra' => '2023-08-10',
                 'fecha_cosecha' => '2023-12-01',
@@ -297,8 +274,7 @@ class LotesSeeder extends Seeder
             [
                 'estado' => 'activo',
                 'unidad_medida' => 'kilogramos',
-                'codigo_consulta_datos' => 'LOT-004',
-                'cantidad' => 50.00,
+                 'cantidad' => 50.00,
                 'fecha_siembra' => '2024-03-05',
                 'fecha_cosecha' => null,
                 'producto_id' => 1,

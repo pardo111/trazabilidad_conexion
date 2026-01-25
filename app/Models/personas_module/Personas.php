@@ -19,7 +19,8 @@ class Personas extends Model
         'apellidos',
         'DUI',
         'direccion',
-        'estado'
+        'estado',
+        'municipio_id'
     ];
 
     protected $visible = [
@@ -29,7 +30,9 @@ class Personas extends Model
         'direccion',
         'DUI',
         'telefono_persona',
-        'user'
+        'user',
+                'municipio_id'
+
     ];
     protected $casts = [
         'nombres' => 'string',

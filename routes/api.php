@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Mail\MailController;
 use App\Http\Controllers\Otp;
 use App\Http\Controllers\personas_module\AuthController;
 use App\Http\Controllers\personas_module\PersonasController;
@@ -21,12 +22,22 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::prefix('v1')->group(function () {
+
     Route::prefix('users')->group(function () {
         Route::get('/', [UserController::class, 'getUserPage']);
         Route::get('/{id}', [UserController::class, 'getById']);
         Route::post('/', [UserController::class, 'create']);
         Route::patch('/{id}', [UserController::class, 'update']);
+        Route::get('/search/email/{email}', [UserController::class, 'getLikeEmail']);
+        Route::get('/search/dui/{dui}', [UserController::class, 'getLikeDui']);
+        Route::get('/search/nombre/{nombre}', [UserController::class, 'getLikeNombre']);
+        Route::get('/search/apellido/{apellido}', [UserController::class, 'getLikeApellido']);
+        Route::get('/search/municipio/{municipio}', [UserController::class, 'getLikeMunicipio']);
     });
+
+    Route::post('/code-security', [MailController::class, 'sendCode']);
+    Route::post('/check-code-security', [MailController::class, 'checkCode']);
+    Route::post('/reset-password', [UserController::class, 'resetPassword']);
 
     Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect']);
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
@@ -120,7 +131,22 @@ Route::prefix('v1')->group(function () {
         Route::get('/parcial/{telefono}', [TelefonosPersonaController::class, 'getPersonaByTelefonoLike']);
     });
     Route::post('/login', [AuthController::class, 'login']);
+    Route::prefix('personas')->group(function () {
 
+
+        //POST Routes
+        Route::post('/', [PersonasController::class, 'create']);
+        Route::post('/activate', [PersonasController::class, 'activate']);
+        Route::post('/fully', [PersonasController::class, 'createFully']);
+
+        //GET Routes
+        Route::get('/all', [PersonasController::class, 'getAllPersonas']);
+        Route::get('/{id}', [PersonasController::class, 'getPersonaById']);
+
+        //PUT/PATCH/DELETE Routes
+        Route::patch('/{id}', [PersonasController::class, 'update']);
+        Route::delete('/{id}', [PersonasController::class, 'desactivate']);
+    });
     Route::prefix('auth')
         ->middleware([
             'jwt.cookie',
@@ -138,22 +164,7 @@ Route::prefix('v1')->group(function () {
 
             Route::post('/foto-perfil', [UserController::class, 'guardarFotoPerfil']);
             Route::get('/foto-perfil/{id_user}', [UserController::class, 'obtenerFotoPerfil']);
-            Route::prefix('personas')->group(function () {
 
-
-                //POST Routes
-                Route::post('/', [PersonasController::class, 'create']);
-                Route::post('/activate', [PersonasController::class, 'activate']);
-                Route::post('/fully', [PersonasController::class, 'createFully']);
-
-                //GET Routes
-                Route::get('/all', [PersonasController::class, 'getAllPersonas']);
-                Route::get('/{id}', [PersonasController::class, 'getPersonaById']);
-
-                //PUT/PATCH/DELETE Routes
-                Route::patch('/{id}', [PersonasController::class, 'update']);
-                Route::delete('/{id}', [PersonasController::class, 'desactivate']);
-            });
 
 
 

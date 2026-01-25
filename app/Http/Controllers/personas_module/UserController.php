@@ -6,9 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Services\personas_module\PersonasService;
 use App\Http\Requests\personas_module\CrearUsuarioRequest;
 use App\Http\Requests\personas_module\UpdatePersonaRequest;
+use App\Http\Requests\ResetPasswordRequest;
+use App\Jobs\CrearUsuarioJob;
+use App\Models\personas_module\User;
 use App\Services\personas_module\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 use OpenApi\Attributes as OA;
@@ -68,6 +73,13 @@ class UserController extends Controller
         try {
             $data = $request->validated();
             $nuevo_usuario = $this->personasService->createFully($data);
+            CrearUsuarioJob::dispatch(
+                $nuevo_usuario->user->first()->email,
+                trim($nuevo_usuario->nombres . ' ' . $nuevo_usuario->apellidos),
+                $nuevo_usuario->password_temp
+
+            );
+
             return response()->json($nuevo_usuario, 201);
         } catch (\Throwable $th) {
             return response()->json($th->getMessage(), 500);
@@ -196,7 +208,7 @@ class UserController extends Controller
     public function obtenerFotoPerfil(int $id_user)
     {
         $user = Auth::user();
-        if(!$user){
+        if (!$user) {
             abort(404);
         }
 
@@ -216,5 +228,61 @@ class UserController extends Controller
                 'Cache-Control' => 'private, max-age=86400',
             ]
         );
+    }
+
+
+
+
+    public function resetPassword(ResetPasswordRequest $request)
+    {
+        $data = $request->validated();
+        $verifiedToken = $data['verified_token'];
+        $password = $data['password'];
+        $email = Cache::get("password_reset_verified:{$verifiedToken}");
+        if (!$email) {
+            abort(403, 'Token inválido o expirado');
+        }
+        User::where('email', $email)->update([
+            'password' => Hash::make($password),
+        ]);
+
+        Cache::forget("password_reset_verified:{$verifiedToken}");
+
+        return response()->json([
+            'message' => 'Contraseña actualizada correctamente'
+        ], 200);
+    }
+
+    //metodos de busqueda
+
+    public function getLikeEmail(string $email)
+    {
+        $users = $this->userService->getLikeEmail($email);
+        return response()->json($users, 200);
+    }
+
+
+    public function getLikeDui(string $dui)
+    {
+        $users = $this->personasService->getLikeDUI($dui);
+        return response()->json($users, 200);
+    }
+
+    public function getLikeNombre(string $nombre)
+    {
+        $users = $this->personasService->getLikeNombre($nombre);
+        return response()->json($users, 200);
+    }
+
+    public function getLikeApellido(string $apellido)
+    {
+        $users = $this->personasService->getLikeApellido($apellido);
+        return response()->json($users, 200);
+    }
+
+    public function getLikeMunicipio(int $municipio)
+    {
+        $users = $this->personasService->getLikeMunicipio($municipio);
+        return response()->json($users, 200);
     }
 }

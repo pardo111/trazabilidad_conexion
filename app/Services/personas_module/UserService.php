@@ -2,10 +2,12 @@
 
 namespace App\Services\personas_module;
 
+use App\Jobs\CrearUsuarioJob;
 use App\Models\personas_module\User;
 use App\Services\personas_module\PersonasService;
 use Illuminate\Support\Facades\DB;
 use App\Services\personas_module\PermisosService;
+use Illuminate\Support\Facades\Hash;
 
 class UserService
 {
@@ -50,19 +52,13 @@ class UserService
             throw new \Exception("El nombre de usuario ya existe");
         }
         // creacion de password aleatorio
-        $caracteres = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}<>?';
-        $longitud = 16;
-        $password = '';
-        for ($i = 0; $i < $longitud; $i++) {
-            $password .= $caracteres[random_int(0, strlen($caracteres) - 1)];
-        }
+        $password = $this->generarPassword(12);
         $data['password'] = $password;
         $data['password'] = bcrypt($data['password']);
         $user = $this->model->create($data);
+        $user['password_temp'] = $password;
         $permisos = $this->permisosService->create($data['permisos']);
         $user->permisos()->attach($permisos->id);
-        $user->refresh();
-
         return $user;
     }
 
@@ -110,6 +106,12 @@ class UserService
     public function update(int $id, array $data)
     {
         $user = $this->model::findOrFail($id);
+        if (!empty($data['password'])) {
+        $data['password'] = Hash::make($data['password']);
+        }
+        if ($user->is_first_login && !empty($data['password'])) {
+            $data['is_first_login'] = false;
+        }
         $user->update($data);
         return $user->refresh()->datos()->first();
     }
@@ -199,7 +201,14 @@ class UserService
 
 
 
-    //faltaria agregar filtros de busqueda
+    public function getLikeEmail(String $email)
+    {
+        return $this->model
+            ->with(['persona'])
+            ->where('email', 'like', '%' . $email . '%')
+            ->limit(5)
+            ->get();
+    }
 }
 
 

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->increments('id');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->boolean('is_first_login')->default(true);
             $table->string('password');
             $table->timestamps();
             $table->unsignedInteger('id_persona');

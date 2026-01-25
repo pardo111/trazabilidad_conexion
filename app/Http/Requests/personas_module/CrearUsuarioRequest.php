@@ -83,15 +83,16 @@ class CrearUsuarioRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    public function rules(  ): array
     {
         return [
+            'municipio_id'=>'int|required',
             'nombres'     => 'required|string|min:10|max:30',
             'apellidos'   => 'required|string|min:10|max:30',
             'DUI'         => 'required|string|size:10',
             'direccion'   => 'required|string|max:300',
             'email'       => 'required|email',
-            'telefonos'   => 'required|array|min:1',
+            'telefonos'   => 'array',
             'telefonos.*' => 'required|string',
             'permisos'    => 'required|integer',
         ];

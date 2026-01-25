@@ -24,6 +24,8 @@ return new class extends Migration
                 ["kilogramos", "litros", "libras"]
             );
             $table->unsignedInteger("establecimiento_id");
+                        $table->string('codigo_consulta_datos',20)->index()->unique();
+
             $table->foreign("establecimiento_id")
                 ->references("id")
                 ->on("establecimientos")

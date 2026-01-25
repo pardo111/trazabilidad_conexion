@@ -78,7 +78,7 @@ class PersonasService
             $dataTelefono = $data['telefonos'];
             $dataCorreo = $data['email'];
             $persona = $this->create($data); //crea a la persona primero
-
+            
             $dataUser =   [
                 'email' => $data['email'],
                 'password' => $this->userService->generarPassword(),
@@ -96,7 +96,9 @@ class PersonasService
             // dd($dataTelefono);
 
             $this->telefonoService->createMany($dataTelefono); //inserta los telefonos
-            return $this->model->datos()->findOrFail($persona->id);
+            $nuevo_usuario = $this->model->with(['user'])->findOrFail($persona->id);
+            $nuevo_usuario['password_temp'] = $user->password_temp;
+            return $nuevo_usuario;
         });
     }
 
@@ -217,6 +219,34 @@ class PersonasService
             ->datos()
             ->get();
     }
+
+    public function getLikeDUI(String $DUI)
+    {
+        return $this->model->where('DUI', 'like', '%' . $DUI . '%')->first();
+    }
+    public function getLikeNombre(String $nombre)
+    {
+        return $this->model->where('nombre', 'like', '%' . $nombre . '%')
+            ->limit(5)
+            ->get();
+    }
+
+    public function getLikeApellido(String $apellido)
+    {
+        return $this->model->where('apellido', 'like', '%' . $apellido . '%')
+            ->limit(5)
+            ->get();
+    }
+
+    public function getLikeMunicipio(int $municipio)
+    {
+        return $this->model
+            ->with(['municipio', 'municipio.distrito', 'municipio.departamento'])
+            ->where('municipio_id', $municipio)
+            ->limit(5)
+            ->get();
+    }
+
 }
 
 
