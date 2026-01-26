@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Middleware\is_first_login;
 use App\Http\Middleware\isAdmin;
+use App\Http\Middleware\isDriver;
+use App\Http\Middleware\isFarmer;
 use App\Http\Middleware\JwtFromCookie;
 use App\Http\Middleware\RegistrarActividad;
 use Illuminate\Foundation\Application;
@@ -26,8 +29,11 @@ try {
                 'jwt.refresh' => RefreshToken::class,
                 'jwt.cookie' => JwtFromCookie::class, 
                 'isAdmin'=> isAdmin::class,
+                'isDriver'=> isDriver::class,
+                'isFarmer'=>isFarmer::class,
+                'is_first_login'=>is_first_login::class,
                 'RegistrarActividad'=>RegistrarActividad::class,
-                // 'CSP'=> \App\Http\Middleware\ContentSecurityPolicy::class,
+                'CSP'=> \App\Http\Middleware\ContentSecurityPolicy::class,
             ]);
         })
         ->withExceptions(function (Exceptions $exceptions): void {

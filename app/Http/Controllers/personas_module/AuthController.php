@@ -55,7 +55,10 @@ class AuthController extends Controller
 
         $token = JWTAuth::claims(['permisos' => $permisos])->attempt($credentials);
 
-        return response()->json(['message' => 'Login exitoso'], 200)
+        return response()->json([
+            'message' => 'Login exitoso',
+            'permisos'=> $permisos
+            ], 200)
             ->cookie('auth_token', $token, config('jwt.ttl'), '/', null, false, true, false, 'lax');
     }
 

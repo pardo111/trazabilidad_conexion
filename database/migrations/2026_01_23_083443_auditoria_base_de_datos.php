@@ -18,7 +18,6 @@ return new class extends Migration
     tabla              VARCHAR(64) NOT NULL,
     accion             ENUM('INSERT','UPDATE','DELETE','DELETE_INTENTO') NOT NULL,
     registro_id        BIGINT UNSIGNED NULL,
-    usuario_app_id     BIGINT UNSIGNED NULL,
     valores_antes      JSON NULL,
     valores_despues    JSON NULL,
     fecha_evento       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -26,7 +25,6 @@ return new class extends Migration
     INDEX idx_tabla (tabla),
     INDEX idx_accion (accion),
     INDEX idx_registro (registro_id),
-    INDEX idx_usuario_app (usuario_app_id),
     INDEX idx_fecha (fecha_evento)
 ) ENGINE=InnoDB;");
     }

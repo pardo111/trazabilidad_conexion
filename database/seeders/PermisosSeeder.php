@@ -15,8 +15,8 @@ class PermisosSeeder extends Seeder
     {
         DB::table('permisos')->insert([
             ['permisos'   => 'admin'],
-            ['permisos'=>"transportista"],
-            ['permisos'=>'agricultor']
+            ['permisos'=>"driver"],
+            ['permisos'=>'farmer']
         ]);
     }
 }
