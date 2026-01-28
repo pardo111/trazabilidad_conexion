@@ -113,7 +113,13 @@ Route::prefix('v1')->group(function () {
         Route::get('/{id}', [LotesController::class, 'getById']);
         Route::patch('/{id}', [LotesController::class, 'update']);
         Route::delete('/{id}', [LotesController::class, 'delete']);
-        Route::get('/public/{codigo}', [LotesController::class, 'publicInfo']);
+        Route::get('lotes/categoria/id/{id}', [LotesController::class, 'getByCategoriaInt']);
+        Route::get('lotes/categoria/nombre/{categoria}', [LotesController::class, 'getByCategoriaStr']);
+        Route::get('lotes/producto/id/{id}', [LotesController::class, 'getByProductoInt']);
+        Route::get('lotes/producto/nombre/{producto}', [LotesController::class, 'getByProductoStr']);
+        Route::get('lotes/persona/{id}', [LotesController::class, 'getByPersona']);
+        Route::get('lotes/siembra/rango', [LotesController::class, 'getOnRangeSiembra']);
+        Route::get('lotes/cosecha/rango', [LotesController::class, 'getOnRangeCosecha']);
     });
     Route::prefix('telefonos_persona')->group(function () {
         //POST Routes

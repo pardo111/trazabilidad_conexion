@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\productos_module\LoteRequest;
 use App\Services\productos_module\LotesService;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use OpenApi\Attributes as OA;
@@ -170,12 +171,7 @@ class LotesController extends Controller
             new OA\Response(response: 404, description: "Lote no encontrado")
         ]
     )]
-    public function publicInfo(string $code)
-    {
-        $lote = $this->service->publicInfo($code);
-        return response()->json($lote, 200);
-    }
-
+ 
     #[OA\Post(
         path: "/api/lotes/upload-photo",
         summary: "Subir foto asociada a un lote",
@@ -259,5 +255,115 @@ class LotesController extends Controller
                 'Cache-Control' => 'private, max-age=86400',
             ]
         );
+    }
+
+
+
+    public function getByCategoriaInt(int $id)
+    {
+        try {
+            return response()->json(
+                $this->service->getByCategoriaInt($id)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por categoría (ID)',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getByCategoriaStr(string $categoria)
+    {
+        try {
+            return response()->json(
+                $this->service->getByCategoriaStr($categoria)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por categoría (string)',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getByProductoInt(int $id)
+    {
+        try {
+            return response()->json(
+                $this->service->getByProductoInt($id)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por producto (ID)',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getByProductoStr(string $producto)
+    {
+        try {
+            return response()->json(
+                $this->service->getByProductoStr($producto)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por producto (string)',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getByPersona(int $id)
+    {
+        try {
+            return response()->json(
+                $this->service->getByPersona($id)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por persona',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getOnRangeSiembra(Request $request)
+    {
+        try {
+            $desde = Carbon::parse($request->query('desde'));
+            $hasta = $request->query('hasta')
+                ? Carbon::parse($request->query('hasta'))
+                : null;
+
+            return response()->json(
+                $this->service->getOnRangeSiembra($desde, $hasta)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por rango de siembra',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getOnRangeCosecha(Request $request)
+    {
+        try {
+            $desde = Carbon::parse($request->query('desde'));
+            $hasta = $request->query('hasta')
+                ? Carbon::parse($request->query('hasta'))
+                : null;
+
+            return response()->json(
+                $this->service->getOnRangeCosecha($desde, $hasta)
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Error al filtrar por rango de cosecha',
+                'error'   => $e->getMessage(),
+            ], 500);
+        }
     }
 }

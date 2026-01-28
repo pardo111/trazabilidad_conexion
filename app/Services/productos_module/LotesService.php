@@ -3,6 +3,7 @@
 namespace App\Services\productos_module;
 
 use App\Models\productos_module\Lotes;
+use Carbon\Carbon;
 
 class LotesService
 {
@@ -20,7 +21,7 @@ class LotesService
     function create($data)
     {
         $codigo = substr(bin2hex(random_bytes(8)), 0, 16);
-        $data['codigo_consulta_datos']= $codigo;
+        $data['codigo_consulta_datos'] = $codigo;
         $lote = $this->model::create($data);
         return $lote;
     }
@@ -55,11 +56,67 @@ class LotesService
         $categoria->save();
     }
 
-    function publicInfo (string $code){
+    function getByCategoriaInt(int $id)
+    {
         return $this->model
-        ->select(['id','fecha_siembra', 'fecha_cosecha','producto_id'])
-        ->with(['producto.categorias', 'tratamientos.tratamiento'])
-        ->where('codigo_consulta_datos',$code)
-        ->firstOrFail();
+            ->with(['producto.categorias'])
+            ->whereHas('producto.categorias', function ($query) use ($id) {
+                $query->where('id', $id);
+            })
+            ->paginate(10);
+    }
+    function getByCategoriaStr(string $categoria)
+    {
+        return $this->model
+            ->with(['producto.categorias'])
+            ->whereHas('producto.categorias', function ($query) use ($categoria) {
+                $query->where('categoria', $categoria);
+            })
+            ->paginate(10);
+    }
+
+    function getByProductoInt(int $id)
+    {
+        return $this->model
+            ->with(['producto.categorias'])
+            ->whereHas('producto', function ($query) use ($id) {
+                $query->where('id', $id);
+            })
+            ->paginate(10);
+    }
+    function getByProductoStr(string $producto)
+    {
+        return $this->model
+            ->with(['producto.categorias'])
+            ->whereHas('producto', function ($query) use ($producto) {
+                $query->where('producto', $producto);
+            })
+            ->paginate(10);
+    }
+
+    function getByPersona(int $id)
+    {
+        return $this->model
+            ->with(['persona', 'producto', 'producto.categorias'])
+            ->where('persona_id', $id)
+            ->paginate(10);
+    }
+
+    function getOnRangeSiembra(Carbon $desde, ?Carbon $hasta)
+    {
+        $hasta ??= now();
+        return $this->model
+            ->with(['persona', 'producto', 'producto.categorias'])
+            ->whereBetween('fecha_siembra', [$desde, $hasta])
+            ->paginate(10);
+    }
+
+    function getOnRangeCosecha(Carbon $desde, ?Carbon $hasta)
+    {
+        $hasta ??= now();
+        return $this->model
+            ->with(['persona', 'producto', 'producto.categorias'])
+            ->whereBetween('fecha_cosecha', [$desde, $hasta])
+            ->paginate(10);
     }
 }
