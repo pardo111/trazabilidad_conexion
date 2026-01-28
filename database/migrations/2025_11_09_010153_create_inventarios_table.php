@@ -22,9 +22,10 @@ return new class extends Migration
             $table->enum(
                 "unidad_medida",
                 ["kilogramos", "litros", "libras"]
-            );
+            );   
+                     $table->string('codigo_rastreo', 50)->index()->unique();
+
             $table->unsignedInteger("establecimiento_id");
-                        $table->string('codigo_consulta_datos',20)->index();
 
             $table->foreign("establecimiento_id")
                 ->references("id")
@@ -34,7 +35,7 @@ return new class extends Migration
             $table->decimal('cantidad_minima', 8, 2);
             $table->decimal('cantidad_maxima', 8, 2);
             $table->enum('estado', ['activo', 'inactivo'])->default('activo');
-            $table->unique(['establecimiento_id','lote_id'],'establecimiento_id_lote_id');
+            $table->unique(['establecimiento_id', 'lote_id'], 'establecimiento_id_lote_id');
         });
     }
 

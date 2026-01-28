@@ -54,4 +54,17 @@ class MovimientosInventariosService
         $categoria->update(['estado' => 'inactivo']);
         $categoria->save();
     }
+
+     function getByLikeCode(string $code)
+    {
+        return $this->model
+        ->where('codigo_consulta_datos', 'like', '$' . $code . '%')
+        ->paginate(10);
+    }
+      function getByCode(string $code)
+    {
+        return $this->model
+        ->where('codigo_consulta_datos',   $code )
+        ->paginate(10);
+    }
 }

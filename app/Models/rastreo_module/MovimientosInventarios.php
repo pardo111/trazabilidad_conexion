@@ -22,7 +22,8 @@ class MovimientosInventarios extends Model
         'observaciones',
         'estado',
         'usuario_id',
-        'fecha_llego'
+        'fecha_llego',
+        'codigo_rastreo'
     ];
 
     protected $casts = [
@@ -45,7 +46,8 @@ class MovimientosInventarios extends Model
         'lote',
         'establecimientoOrigen',
         'establecimientoDestino',
-        'usuario'
+        'usuario',
+        'codigo_rastreo'
     ];
 
     public function lote()

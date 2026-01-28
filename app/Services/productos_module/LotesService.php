@@ -20,8 +20,6 @@ class LotesService
 
     function create($data)
     {
-        $codigo = substr(bin2hex(random_bytes(8)), 0, 16);
-        $data['codigo_consulta_datos'] = $codigo;
         $lote = $this->model::create($data);
         return $lote;
     }

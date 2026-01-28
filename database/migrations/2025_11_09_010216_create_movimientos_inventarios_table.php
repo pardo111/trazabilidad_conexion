@@ -16,6 +16,7 @@ return new class extends Migration
     {
         Schema::create('movimientos_inventarios', function (Blueprint $table) {
             $table->increments("id");
+            $table->string('codigo_rastreo', 50)->index();
             $table->unsignedInteger("lote_id");
             $table->foreign("lote_id")
                 ->references("id")
@@ -32,7 +33,7 @@ return new class extends Migration
                 ->on("establecimientos")
                 ->onDelete("cascade");
             $table->decimal('cantidad_movida', 8, 2);
-            $table->enum('tipo_movimiento', ['ENTRADA', 'SALIDA','TRASLADO'])->default('entrada');
+            $table->enum('tipo_movimiento', ['ENTRADA', 'SALIDA', 'TRASLADO'])->default('entrada');
             $table->date('fecha_movimiento');
             $table->text("observaciones")->nullable();
             $table->enum('estado', ['pendiente', 'completado', 'cancelado'])->default('pendiente');
