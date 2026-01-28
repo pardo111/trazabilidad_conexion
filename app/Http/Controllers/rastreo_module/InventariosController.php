@@ -164,4 +164,41 @@ class InventariosController extends Controller
             return response()->json($th->getMessage(), 500);
         }
     }
+
+    public function getByEstablecimiento(int $id)
+    {
+        try {
+            $data = $this->service->getByEstablecimiento($id);
+            return response()->json($data, 200);
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+    }
+    public function getByLote(int $id)
+    {
+        try {
+            $data = $this->service->getByLote($id);
+            return response()->json($data, 200);
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+    }
+    public function getByLikeCode(string $code)
+    {
+        try {
+            $data = $this->service->getByLikeCode($code);
+            return response()->json($data, 200);
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+    }
+    public function getByCode(string $code)
+    {
+        try {
+            $data = $this->service->getByCode($code);
+            return response()->json($data, 200);
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+    }
 }

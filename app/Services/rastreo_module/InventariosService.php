@@ -28,7 +28,7 @@ class InventariosService
 
     function getById(int $id)
     {
-        return $this->model::with(['lote.producto.categorias','lote.persona', 'establecimiento'])->activo()->findOrFail($id);
+        return $this->model::with(['lote.producto.categorias', 'lote.persona', 'establecimiento'])->activo()->findOrFail($id);
     }
 
     function getPage()
@@ -36,15 +36,37 @@ class InventariosService
         return $this->model::with(['lote', 'establecimiento'])->activo()->paginate(10);
     }
 
-    function update(int $id, $data)
-    {
-        
-    }
+    function update(int $id, $data) {}
 
     function delete(int $id)
     {
         $categoria = $this->model->findOrFail($id);
         $categoria->update(['estado' => 'inactivo']);
         $categoria->save();
+    }
+
+
+    function getByEstablecimiento(int $id)
+    {
+        return  $this->model->where('establecimiento_id', $id)->paginate(10);
+    }
+
+
+    function getByLote(int $id)
+    {
+        return $this->model->where('lote_id', $id)->paginate(10);
+    }
+
+    function getByLikeCode(string $code)
+    {
+        return $this->model
+        ->where('codigo_consulta_datos', 'like', '$' . $code . '%')
+        ->paginate(10);
+    }
+      function getByCode(string $code)
+    {
+        return $this->model
+        ->where('codigo_consulta_datos',   $code )
+        ->paginate(10);
     }
 }
