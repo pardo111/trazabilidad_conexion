@@ -171,7 +171,7 @@ class LotesController extends Controller
             new OA\Response(response: 404, description: "Lote no encontrado")
         ]
     )]
- 
+
     #[OA\Post(
         path: "/api/lotes/upload-photo",
         summary: "Subir foto asociada a un lote",
@@ -183,7 +183,7 @@ class LotesController extends Controller
                 new OA\MediaType(
                     mediaType: "multipart/form-data",
                     schema: new OA\Schema(
-                        required: ["foto","lote_id"],
+                        required: ["foto", "lote_id"],
                         properties: [
                             new OA\Property(property: "foto", type: "string", format: "binary"),
                             new OA\Property(property: "lote_id", type: "integer")

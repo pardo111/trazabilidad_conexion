@@ -87,6 +87,12 @@ Route::prefix('v1')->group(function () {
         Route::get('/{id}', [InventariosController::class, 'getById']);
         Route::patch('/{id}', [InventariosController::class, 'update']);
         Route::delete('/{id}', [InventariosController::class, 'delete']);
+        Route::get('establecimiento/{id}', [InventariosController::class, 'getByEstablecimiento'])
+            ->whereNumber('id');
+        Route::get('{id}', [InventariosController::class, 'getByLote'])
+            ->whereNumber('id');
+        Route::get('codigo/{code}', [InventariosController::class, 'getByCode']);
+        Route::get('codigo/buscar/{code}', [InventariosController::class, 'getByLikeCode']);
     });
 
     Route::prefix('/registro-inventarios')->group(function () {
