@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             MovimientosInventariosSeeder::class,
             Departamento::class,
             Municipio::class,
+            Distrito::class
         ]);
     }
 }

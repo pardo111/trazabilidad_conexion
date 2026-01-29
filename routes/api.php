@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
 
     require __DIR__ . '/api/Auth.php';
+    require __DIR__ . '/api/Direccion.php';
     require __DIR__ . '/api/Categorias.php';
     require __DIR__ . '/api/CorreosPersona.php';
     require __DIR__ . '/api/Establecimientos.php';
@@ -34,7 +35,6 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::post('/login', [AuthController::class, 'login']);
-   
 });
 
 

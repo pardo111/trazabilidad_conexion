@@ -15,6 +15,21 @@ class RegistroInventarios
     }
 
 
+
+    function create ($data){
+        return $this->model->create($data);
+    }
+
+    function update (int $id , $data){
+        $registro = $this->model->findOrFail($id);
+        $registro->update($data);
+    }
+
+    // function delete(int $id){
+    //     $registro = $this->model->findOrFail($id);
+    //     $registro->update([]);
+    // }
+
     function getAll()
     {
         return $this->model->all();
