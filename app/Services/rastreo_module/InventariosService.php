@@ -61,13 +61,13 @@ class InventariosService
     function getByLikeCode(string $code)
     {
         return $this->model
-            ->where('codigo_consulta_datos', 'like', '$' . $code . '%')
+            ->where('codigo_rastreo', 'like', '$' . $code . '%')
             ->paginate(10);
     }
     function getByCode(string $code)
     {
         return $this->model
-            ->where('codigo_consulta_datos',   $code)
+            ->where('codigo_rastreo',   $code)
             ->paginate(10);
     }
 }

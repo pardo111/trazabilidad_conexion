@@ -13,4 +13,8 @@ use Illuminate\Support\Facades\Route;
         Route::get('/search/nombre/{nombre}', [UserController::class, 'getLikeNombre']);
         Route::get('/search/apellido/{apellido}', [UserController::class, 'getLikeApellido']);
         Route::get('/search/municipio/{municipio}', [UserController::class, 'getLikeMunicipio']);
-    });
+    
+            Route::post('/foto-perfil', [UserController::class, 'guardarFotoPerfil']);
+            Route::get('/foto-perfil/{id_user}', [UserController::class, 'obtenerFotoPerfil']);
+
+        });

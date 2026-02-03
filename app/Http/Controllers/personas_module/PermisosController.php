@@ -21,36 +21,37 @@ class PermisosController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/permisos",
+        path: "/api/v1/permisos",
         summary: "Crear permisos",
+        description: "Crea uno o varios permisos en el sistema.",
         tags: ["Permisos"],
         security: [["bearerAuth" => []]],
         requestBody: new OA\RequestBody(
             required: true,
-            content: [
-                new OA\JsonContent(
-                    required: ["permisos"],
-                    properties: [
-                        new OA\Property(
-                            property: "permisos",
-                            type: "array",
-                            items: new OA\Items(type: "string"),
-                            example: ["crear_usuario", "editar_usuario"]
-                        )
-                    ]
-                )
-            ]
+            content: new OA\JsonContent(
+                required: ["permisos"],
+                properties: [
+                    new OA\Property(
+                        property: "permisos",
+                        type: "array",
+                        items: new OA\Items(type: "string"),
+                        example: ["crear_usuario", "editar_usuario"]
+                    )
+                ]
+            )
         ),
         responses: [
-            new OA\Response(response: 201, description: "Permisos creados correctamente"),
+            new OA\Response(
+                response: 201,
+                description: "Permisos creados correctamente"
+            ),
             new OA\Response(response: 500, description: "Error interno")
         ]
     )]
     public function create(PermisosRequest $request)
     {
-        $data = $request->all();
         try {
-            $permiso = $this->service->create($data['permisos']);
+            $permiso = $this->service->create($request->input('permisos'));
             return response()->json(['status' => 'success', 'data' => $permiso], 201);
         } catch (\Throwable $th) {
             return response()->json(['status' => 'error', 'message' => $th->getMessage()], 500);
@@ -58,33 +59,41 @@ class PermisosController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/permisos/{id}",
+        path: "/api/v1/permisos/{id}",
         summary: "Actualizar permiso",
+        description: "Actualiza el nombre de un permiso existente.",
         tags: ["Permisos"],
         security: [["bearerAuth" => []]],
         parameters: [
-            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                description: "ID del permiso",
+                schema: new OA\Schema(type: "integer", example: 3)
+            )
         ],
         requestBody: new OA\RequestBody(
             required: true,
-            content: [
-                new OA\JsonContent(
-                    properties: [
-                        new OA\Property(property: "nombre", type: "string", example: "editar_usuario")
-                    ]
-                )
-            ]
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(
+                        property: "nombre",
+                        type: "string",
+                        example: "eliminar_usuario"
+                    )
+                ]
+            )
         ),
         responses: [
-            new OA\Response(response: 200, description: "Permiso actualizado"),
+            new OA\Response(response: 200, description: "Permiso actualizado correctamente"),
             new OA\Response(response: 500, description: "Error interno")
         ]
     )]
     public function update(PermisosRequest $request, int $id)
     {
-        $data = $request->all();
         try {
-            $permiso_actualizado = $this->service->update($id, $data);
+            $permiso_actualizado = $this->service->update($id, $request->all());
             return response()->json(['status' => 'success', 'data' => $permiso_actualizado], 200);
         } catch (\Throwable $th) {
             return response()->json(['status' => 'error', 'message' => $th->getMessage()], 500);
@@ -92,15 +101,21 @@ class PermisosController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/permisos/{id}",
+        path: "/api/v1/permisos/{id}",
         summary: "Desactivar permiso",
+        description: "Desactiva (soft delete) un permiso del sistema.",
         tags: ["Permisos"],
         security: [["bearerAuth" => []]],
         parameters: [
-            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer", example: 5)
+            )
         ],
         responses: [
-            new OA\Response(response: 204, description: "Permiso desactivado"),
+            new OA\Response(response: 204, description: "Permiso desactivado correctamente"),
             new OA\Response(response: 500, description: "Error interno")
         ]
     )]
@@ -115,35 +130,34 @@ class PermisosController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/permisos/activate",
+        path: "/api/v1/permisos/activate",
         summary: "Activar permisos",
+        description: "Reactiva uno o varios permisos previamente desactivados.",
         tags: ["Permisos"],
         security: [["bearerAuth" => []]],
         requestBody: new OA\RequestBody(
             required: true,
-            content: [
-                new OA\JsonContent(
-                    properties: [
-                        new OA\Property(
-                            property: "permisos",
-                            type: "array",
-                            items: new OA\Items(type: "string"),
-                            example: ["crear_usuario"]
-                        )
-                    ]
-                )
-            ]
+            content: new OA\JsonContent(
+                required: ["permisos"],
+                properties: [
+                    new OA\Property(
+                        property: "permisos",
+                        type: "array",
+                        items: new OA\Items(type: "string"),
+                        example: ["crear_usuario"]
+                    )
+                ]
+            )
         ),
         responses: [
-            new OA\Response(response: 200, description: "Permisos activados"),
+            new OA\Response(response: 200, description: "Permisos activados correctamente"),
             new OA\Response(response: 500, description: "Error interno")
         ]
     )]
     public function activate(PermisosRequest $request)
     {
-        $data = $request->all();
         try {
-            $permiso_restaurado = $this->service->activate($data['permisos']);
+            $permiso_restaurado = $this->service->activate($request->input('permisos'));
             return response()->json(['status' => 'success', 'data' => $permiso_restaurado], 200);
         } catch (\Throwable $th) {
             return response()->json(['status' => 'error', 'message' => $th->getMessage()], 500);
@@ -151,8 +165,9 @@ class PermisosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/permisos",
+        path: "/api/v1/permisos/all",
         summary: "Listar permisos",
+        description: "Obtiene el listado completo de permisos del sistema.",
         tags: ["Permisos"],
         security: [["bearerAuth" => []]],
         responses: [
@@ -163,19 +178,28 @@ class PermisosController extends Controller
     public function getAllPermisos()
     {
         try {
-            return response()->json(['status' => 'success', 'data' => $this->service->getAllPermisos()], 200);
+            return response()->json(
+                ['status' => 'success', 'data' => $this->service->getAllPermisos()],
+                200
+            );
         } catch (\Throwable $th) {
             return response()->json(['status' => 'error', 'message' => $th->getMessage()], 500);
         }
     }
 
     #[OA\Get(
-        path: "/api/permisos/{id}",
+        path: "/api/v1/permisos/{id}",
         summary: "Obtener permiso por ID",
+        description: "Retorna la información de un permiso específico.",
         tags: ["Permisos"],
         security: [["bearerAuth" => []]],
         parameters: [
-            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer", example: 2)
+            )
         ],
         responses: [
             new OA\Response(response: 200, description: "Permiso encontrado"),
@@ -185,7 +209,10 @@ class PermisosController extends Controller
     public function getById(int $id)
     {
         try {
-            return response()->json(['status' => 'success', 'data' => $this->service->getById($id)], 200);
+            return response()->json(
+                ['status' => 'success', 'data' => $this->service->getById($id)],
+                200
+            );
         } catch (\Throwable $th) {
             return response()->json(['status' => 'error', 'message' => $th->getMessage()], 500);
         }

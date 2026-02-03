@@ -6,8 +6,6 @@ use Illuminate\Support\Facades\Route;
     Route::prefix('/inventarios')->group(function () {
         Route::post('/', [InventariosController::class, 'create']);
         Route::get('/', [InventariosController::class, 'getPage']);
-        Route::get('/all', [InventariosController::class, 'getAll']);
-        Route::get('/{id}', [InventariosController::class, 'getById']);
         Route::patch('/{id}', [InventariosController::class, 'update']);
         Route::delete('/{id}', [InventariosController::class, 'delete']);
         Route::get('establecimiento/{id}', [InventariosController::class, 'getByEstablecimiento'])

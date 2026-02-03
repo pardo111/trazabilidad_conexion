@@ -18,7 +18,7 @@ class InventariosController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/inventarios",
+        path: "/api/v1/inventarios",
         summary: "Crear un inventario",
         tags: ["Inventarios"],
         requestBody: new OA\RequestBody(
@@ -26,7 +26,7 @@ class InventariosController extends Controller
             content: new OA\JsonContent(ref: "#/components/schemas/InventariosRequest")
         ),
         responses: [
-            new OA\Response(response: 201, description: "Inventario creado correctamente"),
+            new OA\Response(response: 201, description: "Inventario creado"),
             new OA\Response(response: 500, description: "Error interno")
         ]
     )]
@@ -41,90 +41,41 @@ class InventariosController extends Controller
         }
     }
 
+    
     #[OA\Get(
-        path: "/api/inventarios",
-        summary: "Obtener todos los inventarios",
-        tags: ["Inventarios"],
-        responses: [
-            new OA\Response(response: 200, description: "Listado de inventarios"),
-            new OA\Response(response: 500, description: "Error interno")
-        ]
-    )]
-    public function getAll()
-    {
-        try {
-            $inventarios = $this->service->getAll();
-            return response()->json($inventarios, 200);
-        } catch (\Throwable $th) {
-            return response()->json($th->getMessage(), 500);
-        }
-    }
-
-    #[OA\Get(
-        path: "/api/inventarios/page",
-        summary: "Obtener inventarios paginados",
-        tags: ["Inventarios"],
-        responses: [
-            new OA\Response(response: 200, description: "Listado paginado de inventarios"),
-            new OA\Response(response: 500, description: "Error interno")
-        ]
-    )]
-    public function getPage()
-    {
-        try {
-            $inventarios = $this->service->getPage();
-            return response()->json($inventarios, 200);
-        } catch (\Throwable $th) {
-            return response()->json($th->getMessage(), 500);
-        }
-    }
-
-    #[OA\Get(
-        path: "/api/inventarios/{id}",
-        summary: "Obtener inventario por ID",
+        path: "/api/v1/inventarios/{id}",
+        summary: "Obtener inventario por ID de Lote",
         tags: ["Inventarios"],
         parameters: [
-            new OA\Parameter(
-                name: "id",
-                in: "path",
-                required: true,
-                schema: new OA\Schema(type: "integer")
-            )
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         responses: [
-            new OA\Response(response: 200, description: "Inventario encontrado"),
-            new OA\Response(response: 404, description: "Inventario no encontrado")
+            new OA\Response(response: 200, description: "Inventario encontrado")
         ]
     )]
-    public function getById(int $id)
+    public function getByLote(int $id) // CAMBIO: Sincronizado con route:list (rastreo_module\InventariosController@getByLote)
     {
         try {
-            $inventario  =  $this->service->getById($id);
-            return response()->json($inventario, 200);
+            $data = $this->service->getByLote($id);
+            return response()->json($data, 200);
         } catch (\Throwable $th) {
             return response()->json($th->getMessage(), 500);
         }
     }
 
     #[OA\Patch(
-        path: "/api/inventarios/{id}",
-        summary: "Actualizar parcialmente un inventario",
+        path: "/api/v1/inventarios/{id}",
+        summary: "Actualizar inventario",
         tags: ["Inventarios"],
         parameters: [
-            new OA\Parameter(
-                name: "id",
-                in: "path",
-                required: true,
-                schema: new OA\Schema(type: "integer")
-            )
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(ref: "#/components/schemas/InventariosRequest")
         ),
         responses: [
-            new OA\Response(response: 204, description: "Inventario actualizado"),
-            new OA\Response(response: 500, description: "Error interno")
+            new OA\Response(response: 204, description: "Actualizado")
         ]
     )]
     public function update(int $id, InventariosRequest $request)
@@ -139,20 +90,14 @@ class InventariosController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/inventarios/{id}",
-        summary: "Eliminar un inventario",
+        path: "/api/v1/inventarios/{id}",
+        summary: "Eliminar inventario",
         tags: ["Inventarios"],
         parameters: [
-            new OA\Parameter(
-                name: "id",
-                in: "path",
-                required: true,
-                schema: new OA\Schema(type: "integer")
-            )
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         responses: [
-            new OA\Response(response: 204, description: "Inventario eliminado"),
-            new OA\Response(response: 500, description: "Error interno")
+            new OA\Response(response: 204, description: "Eliminado")
         ]
     )]
     public function delete(int $id)
@@ -165,6 +110,17 @@ class InventariosController extends Controller
         }
     }
 
+    // --- Métodos de Búsqueda y Filtrado ---
+
+    #[OA\Get(
+        path: "/api/v1/inventarios/establecimiento/{id}",
+        summary: "Filtrar por establecimiento",
+        tags: ["Inventarios"],
+        parameters: [
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
+        ],
+        responses: [new OA\Response(response: 200, description: "OK")]
+    )]
     public function getByEstablecimiento(int $id)
     {
         try {
@@ -174,15 +130,16 @@ class InventariosController extends Controller
             return response()->json($th->getMessage(), 500);
         }
     }
-    public function getByLote(int $id)
-    {
-        try {
-            $data = $this->service->getByLote($id);
-            return response()->json($data, 200);
-        } catch (\Throwable $th) {
-            return response()->json($th->getMessage(), 500);
-        }
-    }
+
+    #[OA\Get(
+        path: "/api/v1/inventarios/codigo/buscar/{code}",
+        summary: "Buscar por coincidencia de código",
+        tags: ["Inventarios"],
+        parameters: [
+            new OA\Parameter(name: "code", in: "path", required: true, schema: new OA\Schema(type: "string"))
+        ],
+        responses: [new OA\Response(response: 200, description: "OK")]
+    )]
     public function getByLikeCode(string $code)
     {
         try {
@@ -192,6 +149,16 @@ class InventariosController extends Controller
             return response()->json($th->getMessage(), 500);
         }
     }
+
+    #[OA\Get(
+        path: "/api/v1/inventarios/codigo/{code}",
+        summary: "Obtener por código exacto",
+        tags: ["Inventarios"],
+        parameters: [
+            new OA\Parameter(name: "code", in: "path", required: true, schema: new OA\Schema(type: "string"))
+        ],
+        responses: [new OA\Response(response: 200, description: "OK")]
+    )]
     public function getByCode(string $code)
     {
         try {

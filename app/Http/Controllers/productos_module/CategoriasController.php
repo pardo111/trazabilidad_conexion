@@ -18,7 +18,7 @@ class CategoriasController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/categorias",
+        path: "/api/v1/categorias",
         summary: "Crear una nueva categoría",
         tags: ["Categorías"],
         requestBody: new OA\RequestBody(
@@ -50,7 +50,7 @@ class CategoriasController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/categorias",
+        path: "/api/v1/categorias",
         summary: "Obtener todas las categorías",
         tags: ["Categorías"],
         responses: [
@@ -69,7 +69,7 @@ class CategoriasController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/categorias/{id}",
+        path: "/api/v1/categorias/{id}",
         summary: "Obtener una categoría por ID",
         tags: ["Categorías"],
         parameters: [
@@ -97,7 +97,7 @@ class CategoriasController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/categorias/{id}",
+        path: "/api/v1/categorias/{id}",
         summary: "Actualizar parcialmente una categoría",
         tags: ["Categorías"],
         parameters: [
@@ -137,7 +137,7 @@ class CategoriasController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/categorias/{id}",
+        path: "/api/v1/categorias/{id}",
         summary: "Eliminar una categoría",
         tags: ["Categorías"],
         parameters: [

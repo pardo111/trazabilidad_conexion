@@ -18,7 +18,7 @@ class TratamientosController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/tratamientos",
+        path: "/api/v1/tratamientos",
         summary: "Crear un nuevo tratamiento",
         tags: ["Tratamientos"],
         requestBody: new OA\RequestBody(
@@ -44,7 +44,7 @@ class TratamientosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/tratamientos",
+        path: "/api/v1/tratamientos",
         summary: "Obtener todos los tratamientos",
         tags: ["Tratamientos"],
         responses: [
@@ -63,7 +63,7 @@ class TratamientosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/tratamientos/{id}",
+        path: "/api/v1/tratamientos/{id}",
         summary: "Obtener un tratamiento por ID",
         tags: ["Tratamientos"],
         parameters: [
@@ -90,7 +90,7 @@ class TratamientosController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/tratamientos/{id}",
+        path: "/api/v1/tratamientos/{id}",
         summary: "Actualizar parcialmente un tratamiento",
         tags: ["Tratamientos"],
         parameters: [
@@ -124,7 +124,7 @@ class TratamientosController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/tratamientos/{id}",
+        path: "/api/v1/tratamientos/{id}",
         summary: "Eliminar un tratamiento",
         tags: ["Tratamientos"],
         parameters: [

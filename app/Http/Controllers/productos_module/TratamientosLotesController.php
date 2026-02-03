@@ -18,7 +18,7 @@ class TratamientosLotesController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/tratamientos-lotes",
+        path: "/api/v1/tratamientos-lotes",
         summary: "Asignar tratamientos a un lote",
         tags: ["Tratamientos por Lote"],
         requestBody: new OA\RequestBody(
@@ -47,7 +47,7 @@ class TratamientosLotesController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/tratamientos-lotes/{id_lote}",
+        path: "/api/v1/tratamientos-lotes/{id_lote}",
         summary: "Actualizar tratamientos asignados a un lote",
         tags: ["Tratamientos por Lote"],
         parameters: [
@@ -82,7 +82,7 @@ class TratamientosLotesController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/tratamientos-lotes/{id}",
+        path: "/api/v1/tratamientos-lotes/{id}",
         summary: "Eliminar un registro de tratamiento por lote",
         tags: ["Tratamientos por Lote"],
         parameters: [
@@ -109,7 +109,7 @@ class TratamientosLotesController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/tratamientos-lotes/lote/{lote_id}",
+        path: "/api/v1/tratamientos-lotes/lote/{lote_id}",
         summary: "Obtener todos los tratamientos de un lote",
         tags: ["Tratamientos por Lote"],
         parameters: [

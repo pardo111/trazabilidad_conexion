@@ -26,7 +26,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/personas",
+    path: "/api/v1/personas",
         summary: "Crear persona",
         description: "Crea un nuevo registro de persona",
         tags: ["Personas"],
@@ -52,7 +52,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/personas/{id}",
+    path: "/api/v1/personas/{id}",
         summary: "Actualizar persona",
         description: "Actualiza los datos de una persona por ID",
         tags: ["Personas"],
@@ -81,7 +81,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/personas/{id}",
+    path: "/api/v1/personas/{id}",
         summary: "Obtener persona por ID",
         description: "Obtiene la información de una persona por su ID",
         tags: ["Personas"],
@@ -105,7 +105,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/personas/{id}",
+    path: "/api/v1/personas/{id}",
         summary: "Desactivar persona",
         description: "Desactiva (soft delete) una persona por ID",
         tags: ["Personas"],
@@ -129,7 +129,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/personas/activate",
+    path: "/api/v1/personas/activate",
         summary: "Activar persona",
         description: "Activa una persona desactivada usando DUI",
         tags: ["Personas"],
@@ -160,7 +160,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/personas",
+    path: "/api/v1/personas",
         summary: "Obtener todas las personas",
         description: "Obtiene el listado completo de personas",
         tags: ["Personas"],
@@ -181,7 +181,7 @@ class PersonasController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/personas/fully",
+    path: "/api/v1/personas/fully",
         summary: "Crear persona completa",
         description: "Crea persona con relaciones completas (usuario, correos, teléfonos, etc.)",
         tags: ["Personas"],

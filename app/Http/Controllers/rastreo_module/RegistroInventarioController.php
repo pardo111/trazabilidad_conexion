@@ -17,8 +17,8 @@ class RegistroInventarioController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/registro-inventarios",
-        summary: "Obtener el historial completo de registros de inventario",
+        path: "/api/v1/registro-inventarios/all",
+        summary: "Obtener el historial completo de registros de inventario (Sin paginar)",
         tags: ["Registro Inventario"],
         responses: [
             new OA\Response(
@@ -37,7 +37,7 @@ class RegistroInventarioController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/registro-inventarios/page",
+        path: "/api/v1/registro-inventarios",
         summary: "Obtener el historial de registros de inventario paginado",
         tags: ["Registro Inventario"],
         responses: [

@@ -65,6 +65,12 @@ use OpenApi\Attributes as OA;
             type: "integer",
             example: 1,
             description: "ID del permiso asignado al usuario"
+        ),
+          new OA\Property(
+            property: "id_municipio",
+            type: "integer",
+            example: 1,
+            description: "ID del municipio en el que reside"
         )
     ]
 )]
@@ -95,6 +101,7 @@ class CrearUsuarioRequest extends FormRequest
             'telefonos'   => 'array',
             'telefonos.*' => 'required|string',
             'permisos'    => 'required|integer',
+            'id_municipio'=>'required|integer'
         ];
     }
 

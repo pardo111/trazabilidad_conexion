@@ -16,12 +16,7 @@ use Illuminate\Support\Facades\Route;
         ->group(function () {
 
 
-            Route::post('/foto', [LotesController::class, 'uploadPhoto']);
-            Route::get('/foto/{id_lote}', [LotesController::class, 'getPhoto']);
-
-
-            Route::post('/foto-perfil', [UserController::class, 'guardarFotoPerfil']);
-            Route::get('/foto-perfil/{id_user}', [UserController::class, 'obtenerFotoPerfil']);
+         
 
 
 

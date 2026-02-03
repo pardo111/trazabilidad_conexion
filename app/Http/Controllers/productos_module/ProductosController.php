@@ -18,7 +18,7 @@ class ProductosController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/productos",
+        path: "/api/v1/productos",
         summary: "Crear un nuevo producto",
         tags: ["Productos"],
         requestBody: new OA\RequestBody(
@@ -44,7 +44,7 @@ class ProductosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/productos",
+        path: "/api/v1/productos/all",
         summary: "Obtener todos los productos",
         tags: ["Productos"],
         responses: [
@@ -64,7 +64,7 @@ class ProductosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/productos/paginado",
+        path: "/api/v1/productos/paginado",
         summary: "Obtener productos paginados",
         tags: ["Productos"],
         responses: [
@@ -84,7 +84,7 @@ class ProductosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/productos/{id}",
+        path: "/api/v1/productos/{id}",
         summary: "Obtener un producto por ID",
         tags: ["Productos"],
         parameters: [
@@ -112,7 +112,7 @@ class ProductosController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/productos/{id}",
+        path: "/api/v1/productos/{id}",
         summary: "Actualizar parcialmente un producto",
         tags: ["Productos"],
         parameters: [
@@ -146,7 +146,7 @@ class ProductosController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/productos/{id}",
+        path: "/api/v1/productos/{id}",
         summary: "Eliminar un producto",
         tags: ["Productos"],
         parameters: [

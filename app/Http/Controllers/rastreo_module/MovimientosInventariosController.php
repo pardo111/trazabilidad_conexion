@@ -18,7 +18,7 @@ class MovimientosInventariosController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/movimientos-inventarios",
+        path: "/api/v1/movimientos-inventarios",
         summary: "Registrar un movimiento de inventario",
         tags: ["Movimientos Inventarios"],
         requestBody: new OA\RequestBody(
@@ -26,7 +26,7 @@ class MovimientosInventariosController extends Controller
             content: new OA\JsonContent(ref: "#/components/schemas/MovimientosInventariosRequest")
         ),
         responses: [
-            new OA\Response(response: 201, description: "Movimiento registrado correctamente"),
+            new OA\Response(response: 201, description: "Movimiento registrado"),
             new OA\Response(response: 500, description: "Error interno")
         ]
     )]
@@ -42,12 +42,11 @@ class MovimientosInventariosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/movimientos-inventarios",
-        summary: "Obtener todos los movimientos de inventario",
+        path: "/api/v1/movimientos-inventarios/all",
+        summary: "Obtener todos los movimientos (sin paginar)",
         tags: ["Movimientos Inventarios"],
         responses: [
-            new OA\Response(response: 200, description: "Listado de movimientos"),
-            new OA\Response(response: 500, description: "Error interno")
+            new OA\Response(response: 200, description: "Listado completo")
         ]
     )]
     public function getAll()
@@ -61,12 +60,11 @@ class MovimientosInventariosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/movimientos-inventarios/page",
-        summary: "Obtener movimientos de inventario paginados",
+        path: "/api/v1/movimientos-inventarios",
+        summary: "Obtener movimientos paginados",
         tags: ["Movimientos Inventarios"],
         responses: [
-            new OA\Response(response: 200, description: "Listado paginado de movimientos"),
-            new OA\Response(response: 500, description: "Error interno")
+            new OA\Response(response: 200, description: "Listado paginado")
         ]
     )]
     public function getPage()
@@ -80,20 +78,15 @@ class MovimientosInventariosController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/movimientos-inventarios/{id}",
-        summary: "Obtener un movimiento de inventario por ID",
+        path: "/api/v1/movimientos-inventarios/{id}",
+        summary: "Obtener un movimiento por ID",
         tags: ["Movimientos Inventarios"],
         parameters: [
-            new OA\Parameter(
-                name: "id",
-                in: "path",
-                required: true,
-                schema: new OA\Schema(type: "integer")
-            )
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         responses: [
-            new OA\Response(response: 200, description: "Movimiento encontrado"),
-            new OA\Response(response: 404, description: "Movimiento no encontrado")
+            new OA\Response(response: 200, description: "Encontrado"),
+            new OA\Response(response: 404, description: "No encontrado")
         ]
     )]
     public function getById(int $id)
@@ -107,24 +100,18 @@ class MovimientosInventariosController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/movimientos-inventarios/{id}",
-        summary: "Actualizar parcialmente un movimiento de inventario",
+        path: "/api/v1/movimientos-inventarios/{id}",
+        summary: "Actualizar un movimiento",
         tags: ["Movimientos Inventarios"],
         parameters: [
-            new OA\Parameter(
-                name: "id",
-                in: "path",
-                required: true,
-                schema: new OA\Schema(type: "integer")
-            )
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(ref: "#/components/schemas/MovimientosInventariosRequest")
         ),
         responses: [
-            new OA\Response(response: 204, description: "Movimiento actualizado"),
-            new OA\Response(response: 500, description: "Error interno")
+            new OA\Response(response: 204, description: "Actualizado")
         ]
     )]
     public function update(int $id, MovimientosInventariosRequest $request)
@@ -139,20 +126,14 @@ class MovimientosInventariosController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/movimientos-inventarios/{id}",
-        summary: "Eliminar un movimiento de inventario",
+        path: "/api/v1/movimientos-inventarios/{id}",
+        summary: "Eliminar un movimiento",
         tags: ["Movimientos Inventarios"],
         parameters: [
-            new OA\Parameter(
-                name: "id",
-                in: "path",
-                required: true,
-                schema: new OA\Schema(type: "integer")
-            )
+            new OA\Parameter(name: "id", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         responses: [
-            new OA\Response(response: 204, description: "Movimiento eliminado"),
-            new OA\Response(response: 500, description: "Error interno")
+            new OA\Response(response: 204, description: "Eliminado")
         ]
     )]
     public function delete(int $id)
@@ -165,8 +146,19 @@ class MovimientosInventariosController extends Controller
         }
     }
 
-
-    public function rastreo (string $codigo){
+    #[OA\Get(
+        path: "/api/v1/movimientos-inventarios/rastreo/{codigo}",
+        summary: "Rastrear movimientos por código de inventario",
+        tags: ["Movimientos Inventarios"],
+        parameters: [
+            new OA\Parameter(name: "codigo", in: "path", required: true, schema: new OA\Schema(type: "string"))
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Trazabilidad encontrada")
+        ]
+    )]
+    public function rastreo(string $codigo)
+    {
         try {
             $rastreo = $this->service->rastreo($codigo);
             return response()->json($rastreo, 200);
@@ -174,4 +166,7 @@ class MovimientosInventariosController extends Controller
             return response()->json($th->getMessage(), 500);
         }
     }
+
+    // Nota: getByCode y getLikeCode no aparecen en tu route:list para este controlador.
+    // Si decides activarlas, deberás agregarlas al archivo de rutas api.php.
 }

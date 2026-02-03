@@ -19,7 +19,7 @@ class TelefonosPersonaController extends Controller
     }
 
     #[OA\Post(
-        path: "/api/telefonos-persona",
+        path: "/api/v1/telefonos-persona",
         summary: "Crear teléfono para persona",
         description: "Registra un número telefónico asociado a una persona",
         tags: ["Teléfonos Persona"],
@@ -55,7 +55,7 @@ class TelefonosPersonaController extends Controller
     }
 
     #[OA\Patch(
-        path: "/api/telefonos-persona/{id}",
+        path: "/api/v1/telefonos-persona/{id}",
         summary: "Actualizar teléfono",
         description: "Actualiza un número telefónico por su ID",
         tags: ["Teléfonos Persona"],
@@ -95,7 +95,7 @@ class TelefonosPersonaController extends Controller
     }
 
     #[OA\Delete(
-        path: "/api/telefonos-persona/{id}",
+        path: "/api/v1/telefonos-persona/{id}",
         summary: "Eliminar teléfono",
         description: "Desactiva un número telefónico",
         tags: ["Teléfonos Persona"],
@@ -122,7 +122,7 @@ class TelefonosPersonaController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/telefonos-persona/{id}",
+        path: "/api/v1/telefonos-persona/{id}",
         summary: "Obtener teléfono por ID",
         description: "Obtiene un registro de teléfono por su ID",
         tags: ["Teléfonos Persona"],
@@ -151,7 +151,7 @@ class TelefonosPersonaController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/telefonos-persona/persona/{telefono}",
+        path: "/api/v1/telefonos-persona/exacto/{telefono}",
         summary: "Buscar persona por teléfono exacto",
         description: "Obtiene la persona asociada a un número telefónico exacto",
         tags: ["Teléfonos Persona"],
@@ -181,7 +181,7 @@ class TelefonosPersonaController extends Controller
     }
 
     #[OA\Get(
-        path: "/api/telefonos-persona/persona-like/{telefono}",
+        path: "/api/v1/telefonos-persona/parcial/{telefono}",
         summary: "Buscar persona por teléfono parcial",
         description: "Obtiene personas cuyo teléfono coincida parcialmente",
         tags: ["Teléfonos Persona"],
