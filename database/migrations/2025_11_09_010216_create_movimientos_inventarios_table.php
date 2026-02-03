@@ -18,6 +18,10 @@ return new class extends Migration
             $table->increments("id");
             $table->string('codigo_rastreo', 50)->index();
             $table->unsignedInteger("lote_id");
+             $table->enum(
+                "unidad_medida",
+                ["kilogramos", "litros", "libras"]
+            );  
             $table->foreign("lote_id")
                 ->references("id")
                 ->on("lotes")

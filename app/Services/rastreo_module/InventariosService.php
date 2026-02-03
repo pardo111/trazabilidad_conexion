@@ -3,6 +3,11 @@
 namespace App\Services\rastreo_module;
 
 use App\Models\rastreo_module\Inventarios;
+use Illuminate\Support\Facades\DB;
+
+/*
+
+*/
 
 class InventariosService
 {
@@ -21,20 +26,6 @@ class InventariosService
         return $this->model::create($data);
     }
 
-    function getAll()
-    {
-        return $this->model->with(['lote', 'establecimiento'])->activo()->get();
-    }
-
-    function getById(int $id)
-    {
-        return $this->model::with(['lote.producto.categorias', 'lote.persona', 'establecimiento'])->activo()->findOrFail($id);
-    }
-
-    function getPage()
-    {
-        return $this->model::with(['lote', 'establecimiento'])->activo()->paginate(10);
-    }
 
     function update(int $id, $data) {}
 
@@ -48,7 +39,17 @@ class InventariosService
 
     function getByEstablecimiento(int $id)
     {
-        return  $this->model->where('establecimiento_id', $id)->paginate(10);
+        $inventarios =   $this->model
+            ->with([
+                'lote:id,producto_id',
+                'lote.producto'
+            ])
+            ->select('lote_id', DB::raw('SUM(cantidad_actual) as stock'))
+            ->where('establecimiento_id', $id)
+            ->groupBy('lote_id')
+            ->get();
+
+        return $inventarios;
     }
 
 
@@ -60,13 +61,13 @@ class InventariosService
     function getByLikeCode(string $code)
     {
         return $this->model
-        ->where('codigo_consulta_datos', 'like', '$' . $code . '%')
-        ->paginate(10);
+            ->where('codigo_consulta_datos', 'like', '$' . $code . '%')
+            ->paginate(10);
     }
-      function getByCode(string $code)
+    function getByCode(string $code)
     {
         return $this->model
-        ->where('codigo_consulta_datos',   $code )
-        ->paginate(10);
+            ->where('codigo_consulta_datos',   $code)
+            ->paginate(10);
     }
 }

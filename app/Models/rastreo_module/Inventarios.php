@@ -3,6 +3,7 @@
 namespace App\Models\rastreo_module;
 
 use App\Models\productos_module\Lotes;
+use App\Models\productos_module\Productos;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -33,7 +34,8 @@ class Inventarios extends Model
         'cantidad_maxima',
         'estado',
         'lote',
-        'establecimiento'
+        'establecimiento',
+        'stock'// columna generada en consultas calculadas 
     ];
 
     public function scopeActivo($query)
@@ -45,6 +47,7 @@ class Inventarios extends Model
     {
         return $this->belongsTo(Lotes::class, 'lote_id', 'id');
     }
+
 
     public function establecimiento()
     {

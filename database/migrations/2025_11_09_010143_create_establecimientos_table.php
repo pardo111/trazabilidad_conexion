@@ -19,7 +19,13 @@ return new class extends Migration
             $table->string('establecimiento');
             $table->string('direccion');
             $table->enum("estado", allowed: ["ACTIVO", "INACTIVO"])->default("ACTIVO");
-            $table->enum("tipo", ["bodega", "punto de venta", "almacen","proveedor"])->default("punto de venta");
+            $table->enum("tipo", [
+                "bodega", 
+                "punto de venta", 
+                "almacen",
+                "proveedor",
+                'Punto de Origen de Lotes']
+                )->default("punto de venta");
             $table->string("pais", 12);
             $table->unsignedBigInteger('municipio_id')
                 ->references('id')

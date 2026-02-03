@@ -164,4 +164,14 @@ class MovimientosInventariosController extends Controller
             return response()->json($th->getMessage(), 500);
         }
     }
+
+
+    public function rastreo (string $codigo){
+        try {
+            $rastreo = $this->service->rastreo($codigo);
+            return response()->json($rastreo, 200);
+        } catch (\Throwable $th) {
+            return response()->json($th->getMessage(), 500);
+        }
+    }
 }
