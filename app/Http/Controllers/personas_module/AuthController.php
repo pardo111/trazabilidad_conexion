@@ -77,18 +77,9 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Login exitoso',
-            'permisos' => $permisos
-        ], 200)->cookie(
-            'auth_token',
-            $token,
-            config('jwt.ttl'),
-            '/',
-            null,
-            false,
-            true,
-            false,
-            'lax'
-        );
+            'permisos' => $permisos,
+            'token'=>$token
+        ], 200);
     }
 
     #[OA\Post(
