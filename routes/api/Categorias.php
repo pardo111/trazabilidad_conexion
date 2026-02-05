@@ -3,7 +3,11 @@
 use App\Http\Controllers\productos_module\CategoriasController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('/categorias')->group(function () {
+Route::prefix('/categorias')
+    ->middleware([
+        'jwt.auth',
+        'jwt.refresh'])
+    ->group(function () {
         Route::post('/', [CategoriasController::class, 'create']);
         Route::get('/', [CategoriasController::class, 'getAll']);
         Route::get('/{id}', [CategoriasController::class, 'getById']);
