@@ -31,9 +31,9 @@ return new class extends Migration
                 ->nullable(false)
                 ->default('activo')
                 ->index();
-            $table->unsignedBigInteger('municipio_id')
+            $table->unsignedBigInteger('id_municipio')
                 ->references('id')
-                ->on('municipios');
+                ->on('municipios')->default(1);
         });
     }
 

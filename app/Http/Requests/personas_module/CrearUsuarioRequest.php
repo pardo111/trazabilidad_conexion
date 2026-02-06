@@ -92,7 +92,6 @@ class CrearUsuarioRequest extends FormRequest
     public function rules(  ): array
     {
         return [
-            'municipio_id'=>'int|required',
             'nombres'     => 'required|string|min:10|max:30',
             'apellidos'   => 'required|string|min:10|max:30',
             'DUI'         => 'required|string|size:10',

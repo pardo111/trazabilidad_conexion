@@ -20,7 +20,7 @@ class PersonasSeeder extends Seeder
             'apellidos' => 'Press',
             'DUI'       => '06414555-3',
             'direccion' => 'mi casita',
-            'municipio_id' => random_int(1, 262)
+            'id_municipio' => random_int(1, 262)
         ]);
         $faker = Faker::create('es_ES');
 
@@ -30,7 +30,7 @@ class PersonasSeeder extends Seeder
                 'apellidos' => $faker->lastName,
                 'DUI'       => $faker->unique()->numerify('#######-#'),
                 'direccion' => $faker->address,
-                'municipio_id' => random_int(1, 262)
+                'id_municipio' => random_int(1, 262)
             ]);
         }
     }

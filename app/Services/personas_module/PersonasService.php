@@ -78,14 +78,13 @@ class PersonasService
             $dataTelefono = $data['telefonos'];
             $dataCorreo = $data['email'];
             $persona = $this->create($data); //crea a la persona primero
-            
+
             $dataUser =   [
                 'email' => $data['email'],
                 'password' => $this->userService->generarPassword(),
                 'id_persona' => $persona->id,
                 'permisos' => $data['permisos']
-            ];
-
+                            ];
             $user = $this->userService->create($dataUser);
             $dataTelefono = array_map(function ($telefono) use ($persona) {
                 return [
@@ -246,7 +245,6 @@ class PersonasService
             ->limit(5)
             ->get();
     }
-
 }
 
 

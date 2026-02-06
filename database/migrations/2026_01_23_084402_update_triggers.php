@@ -222,9 +222,9 @@ BEGIN
     END IF;
 
     -- municipio_id
-    IF NOT (OLD.municipio_id <=> NEW.municipio_id) THEN
-        SET json_before = JSON_SET(json_before, '$.municipio_id', OLD.municipio_id);
-        SET json_after  = JSON_SET(json_after,  '$.municipio_id', NEW.municipio_id);
+    IF NOT (OLD.id_municipio <=> NEW.id_municipio) THEN
+        SET json_before = JSON_SET(json_before, '$.id_municipio', OLD.id_municipio);
+        SET json_after  = JSON_SET(json_after,  '$.id_municipio', NEW.id_municipio);
         SET hubo_cambio = TRUE;
     END IF;
 
